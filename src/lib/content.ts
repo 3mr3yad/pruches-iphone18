@@ -4,7 +4,8 @@
  * «آيفون 18 برو ماكس», «إمكانيات مذهلة», Arabic-Indic prices).
  */
 
-export const PRICE_WAFI = '٥٬٩٩٩';
+/** Starting price (the International edition, 256GB). */
+export const PRICE_WAFI = '٥٬٤٩٩';
 export const PRICE_COMPETITORS = '٦٬١٩٩';
 export const PRICE_SAVING = '٢٠٠';
 export const RIYAL = 'ريال';
@@ -374,14 +375,14 @@ export const EDITIONS: {
     label: 'نسخة الشرق الأوسط',
     short: 'الشرق الأوسط',
     warranty: 'ضمان سنتين',
-    price: 619900,
+    price: 599900, // 5,999 SAR (256GB)
   },
   {
     id: 'international',
     label: 'النسخة الدولية ',
     short: 'الدولية',
     warranty: 'ضمان سنتين',
-    price: 579900,
+    price: 549900, // 5,499 SAR (256GB)
   },
 ];
 
