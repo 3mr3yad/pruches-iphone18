@@ -7,7 +7,9 @@
 /** Starting price (the International edition, 256GB). */
 export const PRICE_WAFI = '٥٬٤٩٩';
 export const PRICE_COMPETITORS = '٦٬١٩٩';
-export const PRICE_SAVING = '٢٠٠';
+/** Most a customer saves (International edition vs the competitors' ٦٬١٩٩), in riyals. */
+export const PRICE_SAVING_MAX = 700;
+export const PRICE_SAVING = '٧٠٠';
 export const RIYAL = 'ريال';
 
 export const PRODUCT_NAME_LATIN = 'iPhone 18 Pro Max';
@@ -63,6 +65,9 @@ export const PRICE_COMPARE = {
     points: ['استلام فوري من فروع عالم وافي', 'أو توصيل لباب البيت'],
     /** Both editions are priced in this card (see PriceCompare). */
     editionPrefix: 'نسخة',
+    /** Pre-discount price (halalas), shown struck through under each edition's price. */
+    beforePrice: 619900,
+    insteadOf: 'بدلاً من',
   },
   /** Under the cards: who the pickup branches belong to. */
   partner: {
@@ -81,6 +86,7 @@ export const PRICE_COMPARE = {
   },
   savings: {
     label: 'توفيرك',
+    upTo: 'حتى',
     desktopTagline: 'عند الاستلام من فروع عالم وافي',
     sub: 'عند الاستلام من فروع عالم وافي في الرياض',
     city: 'في الرياض',
@@ -321,7 +327,7 @@ export const FOOTER = {
 };
 
 export const STICKY_BAR = {
-  caption: 'استلام فوري · وفّر ٢٠٠ ريال',
+  caption: 'استلام فوري · وفّر حتى ٧٠٠ ريال',
   cta: 'اشترِ الآن',
 };
 
