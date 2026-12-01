@@ -1,10 +1,10 @@
 'use client';
 
-import { motion } from 'motion/react';
+import { animate, motion, useInView } from 'motion/react';
 import { EASE, fadeUp, flat, inView } from '@/lib/motion';
-import { useMemo } from 'react';
-import { EDITIONS, PRICE_COMPARE, PRICE_SAVING, RIYAL } from '@/lib/content';
-import { formatHalalas } from '@/lib/format';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { EDITIONS, PRICE_COMPARE, PRICE_SAVING_MAX, RIYAL } from '@/lib/content';
+import { formatHalalas, formatRiyal } from '@/lib/format';
 import { useMotionPrefs } from '@/hooks/useMotionPrefs';
 import { usePurchaseFlow } from '@/hooks/usePurchaseFlow';
 import { Reveal, RevealItem } from '../ui/Reveal';
@@ -46,6 +46,22 @@ function useBuyEdition() {
   };
 }
 
+/**
+ * «بدلاً من ~~٦٬١٩٩ ريال~~» in light grey under the price. Hidden if the
+ * edition isn't cheaper than the pre-discount price.
+ */
+function WasPrice({ edition, size }: { edition: EditionPrice; size: 'mobile' | 'desktop' }) {
+  if (edition.price >= wafi.beforePrice) return null;
+  return (
+    <p className={`text-[#8a847c] ${size === 'desktop' ? 'text-[16px]' : 'text-[12px]'}`}>
+      {wafi.insteadOf}{' '}
+      <del className="font-bold decoration-[#8a847c] decoration-[1.5px]">
+        {formatHalalas(wafi.beforePrice)} {RIYAL}
+      </del>
+    </p>
+  );
+}
+
 /** An Awfal card for one edition (mobile / md). */
 function EditionCardMobile({ edition }: { edition: EditionPrice }) {
   const buy = useBuyEdition();
@@ -61,6 +77,7 @@ function EditionCardMobile({ edition }: { edition: EditionPrice }) {
           <span className="text-[30px]">{formatHalalas(edition.price)}</span>{' '}
           <span className="text-[14px] font-bold">{RIYAL}</span>
         </p>
+        <WasPrice edition={edition} size="mobile" />
         <p className="text-[11px] text-muted">{edition.warranty}</p>
         <button
           type="button"
@@ -93,6 +110,7 @@ function EditionCardDesktop({ edition }: { edition: EditionPrice }) {
           <p className="text-[clamp(1.75rem,2.9vw,2.75rem)] font-extrabold leading-[1.2] text-white">
             {formatHalalas(edition.price)} {RIYAL}
           </p>
+          <WasPrice edition={edition} size="desktop" />
           <p className="text-[15px] text-[#c9dbec]">{wafi.sub}</p>
         </div>
         <Button
@@ -133,19 +151,43 @@ function SweepBorder({ children, className = '' }: { children: React.ReactNode; 
   );
 }
 
-/** ٢٠٠ ريال pops in when the strip reaches the viewport. */
+/**
+ * «حتى ٧٠٠ ريال», counting up from ٠ the first time it scrolls into view.
+ * Reduced motion shows the final figure straight away; screen readers always
+ * get the final figure via aria-label.
+ */
 function SavingAmount({ className }: { className?: string }) {
   const { reduced } = useMotionPrefs();
+  const ref = useRef<HTMLParagraphElement>(null);
+  const seen = useInView(ref, { once: true, amount: 0.6 });
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    if (!seen) return;
+    if (reduced) {
+      setValue(PRICE_SAVING_MAX);
+      return;
+    }
+    const controls = animate(0, PRICE_SAVING_MAX, {
+      duration: 1.6,
+      ease: EASE,
+      onUpdate: (latest) => setValue(Math.round(latest)),
+    });
+    return () => controls.stop();
+  }, [seen, reduced]);
+
   return (
-    <motion.p
-      initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.9 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true, amount: 0.6 }}
-      transition={{ duration: reduced ? 0.15 : 0.45, ease: EASE }}
+    <p
+      ref={ref}
+      aria-label={`${savings.upTo} ${formatRiyal(PRICE_SAVING_MAX)} ${RIYAL}`}
       className={className}
     >
-      {PRICE_SAVING} {RIYAL}
-    </motion.p>
+      <span aria-hidden>
+        <span className="text-[0.5em] font-bold">{savings.upTo}</span>{' '}
+        <span className="inline-block min-w-[3ch] text-center tabular-nums">{formatRiyal(value)}</span>{' '}
+        {RIYAL}
+      </span>
+    </p>
   );
 }
 

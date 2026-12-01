@@ -117,7 +117,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                 </div>
                 <div className="flex flex-1 flex-col items-end rounded-2xl border border-line p-3">
                   <p className="text-sm font-bold text-white">
-                    {PRICE_SAVING} {RIYAL}
+                    حتى {PRICE_SAVING} {RIYAL}
                   </p>
                   <p className="text-xs text-body">توفير عند الاستلام</p>
                 </div>
