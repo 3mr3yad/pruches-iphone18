@@ -46,18 +46,13 @@ function useBuyEdition() {
   };
 }
 
-/**
- * «بدلاً من ~~٦٬١٩٩ ريال~~» in light grey under the price. Hidden if the
- * edition isn't cheaper than the pre-discount price.
- */
-function WasPrice({ edition, size }: { edition: EditionPrice; size: 'mobile' | 'desktop' }) {
-  if (edition.price >= wafi.beforePrice) return null;
+/** «بدلاً من ~~٦٬١٩٩ ريال~~» in light grey under the price, on every edition card. */
+function WasPrice({ size }: { edition: EditionPrice; size: 'mobile' | 'desktop' }) {
   return (
-    <p className={`text-[#8a847c] ${size === 'desktop' ? 'text-[16px]' : 'text-[12px]'}`}>
+    <p className={`text-[#8a847c] ${size === 'desktop' ? '-mt-1 text-[15px]' : 'text-[12px]'}`}>
       {wafi.insteadOf}{' '}
-      <del className="font-bold decoration-[#8a847c] decoration-[1.5px]">
-        {formatHalalas(wafi.beforePrice)} {RIYAL}
-      </del>
+      <del className="font-bold decoration-[#8a847c]/90 decoration-[1.5px]">{formatHalalas(wafi.beforePrice)}</del>{' '}
+      {RIYAL}
     </p>
   );
 }
@@ -184,7 +179,11 @@ function SavingAmount({ className }: { className?: string }) {
     >
       <span aria-hidden>
         <span className="text-[0.5em] font-bold">{savings.upTo}</span>{' '}
-        <span className="inline-block min-w-[3ch] text-center tabular-nums">{formatRiyal(value)}</span>{' '}
+        {/* The hidden final figure reserves exactly its width, so nothing shifts while counting. */}
+        <span className="inline-grid tabular-nums">
+          <span className="invisible col-start-1 row-start-1">{formatRiyal(PRICE_SAVING_MAX)}</span>
+          <span className="col-start-1 row-start-1 text-start">{formatRiyal(value)}</span>
+        </span>{' '}
         {RIYAL}
       </span>
     </p>
