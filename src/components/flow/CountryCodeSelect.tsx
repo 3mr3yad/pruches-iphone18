@@ -50,7 +50,7 @@ const Chevron = ({ open }: { open: boolean }) => (
 );
 
 const Tick = () => (
-  <svg aria-hidden viewBox="0 0 12 10" width={11} height={9} className="text-pink">
+  <svg aria-hidden viewBox="0 0 12 10" width={11} height={9} className="text-accent">
     <path
       d="M1 5l3.5 3.5L11 1"
       fill="none"
@@ -194,8 +194,8 @@ export function CountryCodeSelect({
             openList();
           }
         }}
-        className={`inline-flex items-center justify-center gap-1.5 border font-bold text-white outline-offset-2 transition-colors duration-200 ease-quint ${shape} ${
-          open ? '!border-pink' : ''
+        className={`inline-flex items-center justify-center gap-1.5 border font-bold text-fg outline-offset-2 transition-colors duration-200 ease-quint ${shape} ${
+          open ? '!border-accent' : ''
         }`}
       >
         <span aria-hidden className="text-base leading-none">
@@ -209,7 +209,7 @@ export function CountryCodeSelect({
         <div
           onKeyDown={onKeyDown}
           style={{ maxHeight: place.maxHeight }}
-          className={`absolute left-0 z-30 flex w-[288px] max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-2xl border border-modal-line bg-modal-bg shadow-[0_18px_48px_rgba(0,0,0,0.6)] ${
+          className={`absolute left-0 z-30 flex w-[288px] max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-2xl border border-modal-line bg-modal-bg shadow-popover ${
             place.up ? 'bottom-full mb-2' : 'top-full mt-2'
           }`}
         >
@@ -230,7 +230,7 @@ export function CountryCodeSelect({
               aria-activedescendant={
                 filtered[active] ? `${uid}-${filtered[active].code}` : undefined
               }
-              className="h-10 w-full rounded-xl border border-modal-tile-line bg-modal-tile px-3 text-sm text-white outline-none transition-colors duration-200 ease-quint placeholder:text-muted focus:border-pink"
+              className="h-10 w-full rounded-xl border border-modal-tile-line bg-modal-tile px-3 text-sm text-fg outline-none transition-colors duration-200 ease-quint placeholder:text-muted focus:border-accent"
             />
           </div>
           <ul
@@ -256,7 +256,7 @@ export function CountryCodeSelect({
                     onClick={() => choose(c.code)}
                     className={`flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-sm transition-colors duration-150 ${
                       index === active ? 'bg-modal-tile-on' : ''
-                    } ${isSelected ? 'text-pink' : 'text-white'}`}
+                    } ${isSelected ? 'text-accent' : 'text-fg'}`}
                   >
                     <span aria-hidden className="text-base leading-none">
                       {flagOf(c.code)}
@@ -264,7 +264,7 @@ export function CountryCodeSelect({
                     <span className="min-w-0 flex-1 truncate text-start">{c.name}</span>
                     <span
                       dir="ltr"
-                      className={`font-latin text-[13px] ${isSelected ? 'text-pink' : 'text-muted'}`}
+                      className={`font-latin text-[13px] ${isSelected ? 'text-accent' : 'text-muted'}`}
                     >
                       {c.dial}
                     </span>

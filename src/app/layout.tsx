@@ -13,6 +13,7 @@ import '@fontsource/anton/400.css';
 import '@fontsource/poppins/500.css';
 import '@fontsource/poppins/600.css';
 import './globals.css';
+import { DEFAULT_THEME, THEME_COLOR, THEME_INIT_SCRIPT } from '@/lib/theme';
 
 export const metadata: Metadata = {
   title: 'iPhone 18 Pro Max — استلام فوري من أوفل',
@@ -22,15 +23,20 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0B0B0D',
+  themeColor: THEME_COLOR[DEFAULT_THEME],
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ar" dir="rtl">
-      <body className="font-sans text-white antialiased">{children}</body>
+    // data-theme is rewritten before paint by THEME_INIT_SCRIPT (saved choice),
+    // hence suppressHydrationWarning on this one attribute.
+    <html lang="ar" dir="rtl" data-theme={DEFAULT_THEME} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
+      <body className="font-sans text-fg antialiased">{children}</body>
     </html>
   );
 }

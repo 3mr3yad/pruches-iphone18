@@ -51,13 +51,13 @@ function AnimatedValue({ value, className }: { value: string; className?: string
 function LabelRow({ label, value, variant }: { label: string; value?: string; variant: Variant }) {
   return (
     <div className="flex w-full items-center justify-between">
-      <p className={variant === 'modal' ? 'text-base font-bold text-white' : 'text-sm font-bold text-white'}>
+      <p className={variant === 'modal' ? 'text-base font-bold text-fg' : 'text-sm font-bold text-fg'}>
         {label}
       </p>
       {value ? (
         <AnimatedValue
           value={value}
-          className={variant === 'modal' ? 'text-sm text-pink' : 'text-[13px] font-semibold text-body'}
+          className={variant === 'modal' ? 'text-sm text-accent' : 'text-[13px] font-semibold text-body'}
         />
       ) : null}
     </div>
@@ -78,7 +78,7 @@ function StatusBox({
       role={tone === 'error' ? 'alert' : 'status'}
       className={`flex w-full flex-col items-center gap-3 rounded-2xl border px-4 py-6 text-center text-sm ${
         variant === 'modal' ? 'border-modal-tile-line bg-modal-tile' : 'border-line-2 bg-card'
-      } ${tone === 'error' ? 'text-[#F5A3A3]' : 'text-body'}`}
+      } ${tone === 'error' ? 'text-danger-fg' : 'text-body'}`}
     >
       {children}
     </div>
@@ -106,7 +106,7 @@ function AddonsPicker({ variant }: { variant: Variant }) {
   return (
     <div className="flex flex-col gap-2.5 md:gap-2">
       <div className="flex w-full items-center justify-between">
-        <p className={isModal ? 'text-base font-bold text-white' : 'text-sm font-bold text-white'}>
+        <p className={isModal ? 'text-base font-bold text-fg' : 'text-sm font-bold text-fg'}>
           {FLOW.step1.addonsLabel}{' '}
           <span className={`font-normal ${isModal ? 'text-sm text-modal-body' : 'text-xs text-muted'}`}>
             ({FLOW.step1.addonsOptional})
@@ -115,7 +115,7 @@ function AddonsPicker({ variant }: { variant: Variant }) {
         {addonsTotal > 0 ? (
           <AnimatedValue
             value={`+ ${formatHalalas(addonsTotal)} ${RIYAL}`}
-            className={isModal ? 'text-sm text-pink' : 'text-[13px] font-semibold text-body'}
+            className={isModal ? 'text-sm text-accent' : 'text-[13px] font-semibold text-body'}
           />
         ) : null}
       </div>
@@ -128,10 +128,10 @@ function AddonsPicker({ variant }: { variant: Variant }) {
           const tone =
             variant === 'sheet'
               ? checked
-                ? 'border-2 border-pink bg-pink/[0.08]'
+                ? 'border-2 border-accent bg-accent/[0.08]'
                 : 'border border-line-2 bg-card'
               : checked
-                ? 'border-[1.5px] border-pink bg-modal-tile-on'
+                ? 'border-[1.5px] border-accent bg-modal-tile-on'
                 : 'border border-modal-tile-line bg-modal-tile';
           return (
             <div
@@ -155,14 +155,14 @@ function AddonsPicker({ variant }: { variant: Variant }) {
                 ) : null}
               </span>
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className={`line-clamp-2 text-[13px] font-bold leading-snug md:text-sm ${checked ? 'text-white' : 'text-body md:text-white'}`}>
+                <span className={`line-clamp-2 text-[13px] font-bold leading-snug md:text-sm ${checked ? 'text-fg' : 'text-body md:text-fg'}`}>
                   {addon.name_ar}
                 </span>
                 {meta?.subtitle ? (
                   <span className="line-clamp-1 text-[11px] leading-tight text-muted md:text-xs">{meta.subtitle}</span>
                 ) : null}
               </span>
-              <span className={`shrink-0 text-[13px] font-bold md:text-sm ${checked ? 'text-pink' : 'text-white'}`}>
+              <span className={`shrink-0 text-[13px] font-bold md:text-sm ${checked ? 'text-accent' : 'text-fg'}`}>
                 +{priceText}
               </span>
             </motion.button>
@@ -198,7 +198,7 @@ function QuantityRow({
   isModal: boolean;
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 border-t border-white/10 px-3 py-2">
+    <div className="flex items-center justify-between gap-3 border-t border-fg/10 px-3 py-2">
       <div className="flex items-center gap-2.5">
         <span className={`text-xs ${isModal ? 'text-modal-body' : 'text-muted'}`}>{FLOW.step1.quantity}</span>
         <Stepper
@@ -210,7 +210,7 @@ function QuantityRow({
         />
       </div>
       {quantity > 1 ? (
-        <AnimatedValue value={`${formatHalalas(lineTotal)} ${RIYAL}`} className="text-[13px] font-bold text-pink md:text-sm" />
+        <AnimatedValue value={`${formatHalalas(lineTotal)} ${RIYAL}`} className="text-[13px] font-bold text-accent md:text-sm" />
       ) : null}
     </div>
   );
@@ -234,7 +234,7 @@ function Stepper({
   removable?: boolean;
 }) {
   const stepBtn =
-    'grid size-8 place-items-center rounded-full border border-white/20 text-white transition-colors duration-200 hover:border-pink hover:text-pink disabled:pointer-events-none disabled:opacity-35';
+    'grid size-8 place-items-center rounded-full border border-fg/20 text-fg transition-colors duration-200 hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-35';
   return (
     <div className="flex items-center gap-2" dir="ltr">
       <button
@@ -248,7 +248,7 @@ function Stepper({
           <path d="M3.5 8h9" />
         </svg>
       </button>
-      <span className="min-w-6 text-center text-sm font-bold tabular-nums text-white" aria-live="polite">
+      <span className="min-w-6 text-center text-sm font-bold tabular-nums text-fg" aria-live="polite">
         {quantity}
       </span>
       <button
@@ -289,7 +289,7 @@ function PhonesPicker({ variant }: { variant: Variant }) {
   return (
     <div className="flex flex-col gap-2.5 md:gap-2">
       <div className="flex w-full items-center justify-between">
-        <p className={isModal ? 'text-base font-bold text-white' : 'text-sm font-bold text-white'}>
+        <p className={isModal ? 'text-base font-bold text-fg' : 'text-sm font-bold text-fg'}>
           {FLOW.step1.phoneQtyLabel}
         </p>
         <Stepper
@@ -310,15 +310,15 @@ function PhonesPicker({ variant }: { variant: Variant }) {
           {cart.map((line, index) => (
             <div
               key={line.id}
-              className={`flex items-center gap-3 px-3 py-2.5 ${index > 0 ? 'border-t border-white/10' : ''}`}
+              className={`flex items-center gap-3 px-3 py-2.5 ${index > 0 ? 'border-t border-fg/10' : ''}`}
             >
               <span
                 aria-hidden
-                className="size-5 shrink-0 rounded-full ring-1 ring-inset ring-white/25"
+                className="size-5 shrink-0 rounded-full ring-1 ring-inset ring-fg/25"
                 style={{ backgroundColor: line.dot ?? undefined }}
               />
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="text-[13px] font-bold leading-snug text-white md:text-sm">
+                <span className="text-[13px] font-bold leading-snug text-fg md:text-sm">
                   {line.colorLabel} · <bdi className="font-latin">{line.storage}</bdi>
                 </span>
                 <span className="line-clamp-1 text-[11px] leading-tight text-muted md:text-xs">
@@ -341,7 +341,7 @@ function PhonesPicker({ variant }: { variant: Variant }) {
         type="button"
         onClick={addAnotherPhone}
         disabled={!currentLine || !canAddPhone}
-        className="flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-white/25 px-3 text-[13px] font-bold text-white transition-colors duration-200 hover:border-pink hover:text-pink disabled:pointer-events-none disabled:opacity-40 md:text-sm"
+        className="flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-dashed border-fg/25 px-3 text-[13px] font-bold text-fg transition-colors duration-200 hover:border-accent hover:text-accent disabled:pointer-events-none disabled:opacity-40 md:text-sm"
       >
         <svg viewBox="0 0 16 16" width={14} height={14} fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden>
           <path d="M3.5 8h9M8 3.5v9" />
@@ -362,7 +362,7 @@ function CheckMark({ checked }: { checked: boolean }) {
     <span
       aria-hidden
       className={`grid size-5 shrink-0 place-items-center rounded-md transition-colors duration-200 ${
-        checked ? 'bg-pink text-on-pink' : 'border border-white/30'
+        checked ? 'bg-primary text-on-primary' : 'border border-fg/30'
       }`}
     >
       {checked ? (
@@ -403,7 +403,7 @@ export function StepColorStorage({ variant }: { variant: Variant }) {
   if (variantsStatus === 'loading') {
     return (
       <StatusBox variant={variant}>
-        <Spinner className="text-pink" />
+        <Spinner className="text-accent" />
         {FLOW.step1.loading}
       </StatusBox>
     );
@@ -416,7 +416,7 @@ export function StepColorStorage({ variant }: { variant: Variant }) {
         <button
           type="button"
           onClick={reloadVariants}
-          className="min-h-11 rounded-pill border border-white/20 px-5 text-sm font-bold text-white"
+          className="min-h-11 rounded-pill border border-fg/20 px-5 text-sm font-bold text-fg"
         >
           {FLOW.step1.retry}
         </button>
@@ -461,12 +461,12 @@ export function StepColorStorage({ variant }: { variant: Variant }) {
               >
                 <span
                   aria-hidden
-                  className="size-[22px] shrink-0 rounded-full ring-1 ring-inset ring-white/25 md:size-7"
+                  className="size-[22px] shrink-0 rounded-full ring-1 ring-inset ring-fg/25 md:size-7"
                   style={{ backgroundColor: option.dot ?? dotFor(option.key) }}
                 />
                 <span
                   className={`flex items-center gap-1 text-center text-[12px] font-bold leading-tight md:text-[13px] ${
-                    isSelected ? 'text-white md:text-pink' : 'text-body md:font-medium md:text-modal-body'
+                    isSelected ? 'text-fg md:text-accent' : 'text-body md:font-medium md:text-modal-body'
                   }`}
                 >
                   {option.label}
@@ -505,7 +505,7 @@ export function StepColorStorage({ variant }: { variant: Variant }) {
                 <span className="flex items-center gap-1.5">
                   <span
                     className={`font-latin text-[15px] md:text-base ${
-                      isSelected ? 'text-white md:text-pink' : 'text-body md:text-white'
+                      isSelected ? 'text-fg md:text-accent' : 'text-body md:text-fg'
                     }`}
                   >
                     <bdi>{option.label}</bdi>
@@ -513,7 +513,7 @@ export function StepColorStorage({ variant }: { variant: Variant }) {
                 </span>
                 <span
                   className={`text-[10.5px] leading-tight md:text-[11px] ${
-                    option.available ? (isSelected ? 'text-pink' : 'text-body') : 'text-muted'
+                    option.available ? (isSelected ? 'text-accent' : 'text-body') : 'text-muted'
                   }`}
                 >
                   {option.available ? (
@@ -566,12 +566,12 @@ export function StepColorStorage({ variant }: { variant: Variant }) {
                 <span className="flex min-w-0 flex-col items-start gap-0.5 text-start">
                   <span
                     className={`text-[13px] font-bold leading-snug md:text-[14px] ${
-                      isSelected ? 'text-white md:text-pink' : 'text-body md:text-white'
+                      isSelected ? 'text-fg md:text-accent' : 'text-body md:text-fg'
                     }`}
                   >
                     {edition.label}
                   </span>
-                  <span className={`text-[11px] leading-tight md:text-xs ${isSelected ? 'text-pink' : 'text-muted'}`}>
+                  <span className={`text-[11px] leading-tight md:text-xs ${isSelected ? 'text-accent' : 'text-muted'}`}>
                     {edition.available ? `${edition.warranty} · ${priceText}` : FLOW.step1.unavailable}
                   </span>
                 </span>
@@ -607,7 +607,7 @@ export function StepColorStorage({ variant }: { variant: Variant }) {
               >
                 <span
                   className={`text-[13px] md:text-[15px] ${
-                    isSelected ? 'font-bold text-white md:text-pink' : 'font-medium text-body md:text-white'
+                    isSelected ? 'font-bold text-fg md:text-accent' : 'font-medium text-body md:text-fg'
                   }`}
                 >
                   {item.label}
@@ -633,29 +633,29 @@ export function StepColorStorage({ variant }: { variant: Variant }) {
             <p className="text-sm text-modal-body">{FLOW.step1.summaryLabel}</p>
             <div className="flex items-center gap-2.5">
               {multi ? (
-                <AnimatedValue value={choiceText} className="text-[15px] font-semibold text-white" />
+                <AnimatedValue value={choiceText} className="text-[15px] font-semibold text-fg" />
               ) : (
                 <>
-                  <AnimatedValue value={activeColor?.label ?? ''} className="text-[15px] font-semibold text-white" />
+                  <AnimatedValue value={activeColor?.label ?? ''} className="text-[15px] font-semibold text-fg" />
                   <span aria-hidden className="size-[3px] rounded-full bg-modal-body" />
-                  <AnimatedValue value={activeStorage ?? ''} className="font-latin text-[15px] text-white" />
+                  <AnimatedValue value={activeStorage ?? ''} className="font-latin text-[15px] text-fg" />
                 </>
               )}
               <span aria-hidden className="size-[3px] rounded-full bg-modal-body" />
-              <AnimatedValue value={`${price} ${RIYAL}`} className="text-[15px] font-bold text-pink" />
+              <AnimatedValue value={`${price} ${RIYAL}`} className="text-[15px] font-bold text-accent" />
             </div>
           </div>
           {addonsTotal > 0 ? (
             <div className="-mt-2 flex w-full items-center justify-between text-[13px]">
               <p className="text-modal-body">{FLOW.step1.addonsLine}</p>
-              <AnimatedValue value={`+ ${formatHalalas(addonsTotal)} ${RIYAL}`} className="text-white" />
+              <AnimatedValue value={`+ ${formatHalalas(addonsTotal)} ${RIYAL}`} className="text-fg" />
             </div>
           ) : null}
           <div className="-mt-2 flex w-full items-center justify-between text-[13px]">
             <p className="text-modal-body">{FLOW.step1.shippingLine}</p>
             <AnimatedValue
               value={method === 'shipping' ? `+ ${formatHalalas(SHIPPING_FEE)} ${RIYAL}` : FLOW.step1.shippingFree}
-              className="text-white"
+              className="text-fg"
             />
           </div>
         </div>
@@ -681,7 +681,7 @@ export function StepColorStorage({ variant }: { variant: Variant }) {
               />
             ) : null}
           </div>
-          <AnimatedValue value={`${price} ${RIYAL}`} className="text-xl font-extrabold text-white" />
+          <AnimatedValue value={`${price} ${RIYAL}`} className="text-xl font-extrabold text-fg" />
         </div>
       )}
     </div>
@@ -746,7 +746,7 @@ function OrderError({ error }: { error: string | null }) {
   return error ? (
     <p
       role="alert"
-      className="rounded-2xl border border-[#E36B6B]/40 bg-[#E36B6B]/10 px-4 py-3 text-sm text-[#F5A3A3]"
+      className="rounded-2xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger-fg"
     >
       {error}
     </p>
@@ -810,7 +810,7 @@ function InfoNote({ variant, children }: { variant: Variant; children: React.Rea
 }
 
 function SectionError({ show }: { show: boolean }) {
-  return show ? <span className="text-xs font-semibold text-pink">مطلوب</span> : null;
+  return show ? <span className="text-xs font-semibold text-accent">مطلوب</span> : null;
 }
 
 export function StepPickup({ variant }: { variant: Variant }) {
@@ -839,7 +839,7 @@ export function StepPickup({ variant }: { variant: Variant }) {
         </div>
         {branchesStatus === 'loading' ? (
           <StatusBox variant={variant}>
-            <Spinner className="text-pink" />
+            <Spinner className="text-accent" />
             {FLOW.step2.branchesLoading}
           </StatusBox>
         ) : branchesStatus === 'error' ? (
@@ -866,7 +866,7 @@ export function StepPickup({ variant }: { variant: Variant }) {
                   <span className="flex flex-col items-start gap-0.5 text-start">
                     <span
                       className={`text-[14px] font-bold md:text-[15px] ${
-                        isSelected ? 'text-white md:text-pink' : 'text-white'
+                        isSelected ? 'text-fg md:text-accent' : 'text-fg'
                       }`}
                     >
                       {branch.name}
@@ -883,7 +883,7 @@ export function StepPickup({ variant }: { variant: Variant }) {
             href={selectedBranch.mapUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 self-start text-xs font-semibold text-pink underline-offset-4 hover:underline"
+            className="inline-flex items-center gap-1.5 self-start text-xs font-semibold text-accent underline-offset-4 hover:underline"
           >
             <PinIcon />
             {FLOW.step2.mapLink}
@@ -894,13 +894,13 @@ export function StepPickup({ variant }: { variant: Variant }) {
       {/* Day */}
       <div className="flex flex-col gap-2.5">
         <div className="flex w-full items-center justify-between">
-          <p className={isModal ? 'text-base font-bold text-white' : 'text-sm font-bold text-white'}>
+          <p className={isModal ? 'text-base font-bold text-fg' : 'text-sm font-bold text-fg'}>
             {FLOW.step2.dayLabel}
           </p>
           {fieldErrors.pickupDate ? (
             <SectionError show />
           ) : (
-            <p className={isModal ? 'text-sm text-pink' : 'text-xs text-body'}>{FLOW.step2.dayHint}</p>
+            <p className={isModal ? 'text-sm text-accent' : 'text-xs text-body'}>{FLOW.step2.dayHint}</p>
           )}
         </div>
         <div
@@ -921,12 +921,12 @@ export function StepPickup({ variant }: { variant: Variant }) {
               >
                 <span
                   className={`text-[13px] font-bold md:text-[14px] ${
-                    isSelected ? 'text-white md:text-pink' : 'text-body md:text-white'
+                    isSelected ? 'text-fg md:text-accent' : 'text-body md:text-fg'
                   }`}
                 >
                   {day.weekday}
                 </span>
-                <span className={`text-[11px] md:text-xs ${isSelected ? 'text-pink' : 'text-muted'}`}>
+                <span className={`text-[11px] md:text-xs ${isSelected ? 'text-accent' : 'text-muted'}`}>
                   {day.date}
                 </span>
               </OptionTile>
@@ -938,13 +938,13 @@ export function StepPickup({ variant }: { variant: Variant }) {
       {/* Time — the API's pickup_time */}
       <div className="flex flex-col gap-2.5">
         <div className="flex w-full items-center justify-between">
-          <p className={isModal ? 'text-base font-bold text-white' : 'text-sm font-bold text-white'}>
+          <p className={isModal ? 'text-base font-bold text-fg' : 'text-sm font-bold text-fg'}>
             {FLOW.step2.timeLabel}
           </p>
           {fieldErrors.pickupTime ? (
             <SectionError show />
           ) : (
-            <p className={isModal ? 'text-sm text-pink' : 'text-xs text-body'}>{FLOW.step2.timeHint}</p>
+            <p className={isModal ? 'text-sm text-accent' : 'text-xs text-body'}>{FLOW.step2.timeHint}</p>
           )}
         </div>
         <div role="radiogroup" aria-label={FLOW.step2.timeLabel} className="grid w-full grid-cols-2 gap-2.5">
@@ -962,7 +962,7 @@ export function StepPickup({ variant }: { variant: Variant }) {
               >
                 <span
                   className={`text-[13px] font-bold md:text-[14px] ${
-                    isSelected ? 'text-white md:text-pink' : 'text-body md:text-white'
+                    isSelected ? 'text-fg md:text-accent' : 'text-body md:text-fg'
                   }`}
                 >
                   {slot.range}

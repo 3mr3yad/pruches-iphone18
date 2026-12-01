@@ -6,7 +6,8 @@ import { OvfleWordmark } from '@/components/brand/OvfleWordmark';
 
 export function Footer() {
   return (
-    <footer className="border-t border-line px-gutter pb-10 pt-7 lg:border-[#2a2a2c] lg:px-20 lg:py-6">
+    // In the light theme the footer is a navy panel, as on ovfle.wafi.sa.
+    <footer data-theme="dark" className="border-t border-line bg-page px-gutter pb-10 pt-7 lg:border-line-2 lg:px-20 lg:py-6">
       <Reveal
         as="div"
         className="mobile-col flex flex-col items-start gap-3.5 lg:max-w-[1280px] lg:flex-row lg:items-center lg:justify-between lg:gap-8"
@@ -22,7 +23,7 @@ export function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="inline-flex min-h-11 min-w-11 items-center justify-center transition-colors duration-200 ease-quint hover:text-white lg:min-h-0 lg:min-w-0"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center transition-colors duration-200 ease-quint hover:text-fg lg:min-h-0 lg:min-w-0"
                   >
                     {link.label}
                   </a>
@@ -34,7 +35,7 @@ export function Footer() {
 
         <RevealItem
           as="p"
-          className="min-w-full text-[12.5px] leading-[1.7] text-muted lg:min-w-0 lg:shrink-0 lg:text-sm lg:text-[#8a847c]"
+          className="min-w-full text-[12.5px] leading-[1.7] text-muted lg:min-w-0 lg:shrink-0 lg:text-sm lg:text-warm"
         >
           {FOOTER.copyright}
         </RevealItem>

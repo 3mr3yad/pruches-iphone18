@@ -15,6 +15,9 @@
 .mpf-theme {
   --mpf-pink: #f0acd7;
   --mpf-pink-hover: #f5c0e1;
+  /* Pink as caret / focus ring; the pay button keeps --mpf-pink. */
+  --mpf-accent: #f0acd7;
+  --mpf-disabled: rgba(255, 255, 255, 0.04);
   --mpf-on-pink: #100c10;
   --mpf-text: #ffffff;
   --mpf-body: #b9b6b9;
@@ -76,7 +79,7 @@
   border-radius: var(--mpf-radius);
   padding: 14px 16px !important;
   box-shadow: 0 0 0 1px var(--mpf-line);
-  caret-color: var(--mpf-pink);
+  caret-color: var(--mpf-accent);
   transition:
     box-shadow 0.2s ease,
     background-color 0.2s ease;
@@ -97,7 +100,7 @@
 .mpf-theme #mysr-form-form-el#mysr-form-form-el#mysr-form-form-el.mysr-form-moyasarForm[payment-form='true'] input.mysr-form-input:focus.mysr-form-input:hover,
 .mpf-theme #mysr-form-form-el#mysr-form-form-el#mysr-form-form-el.mysr-form-moyasarForm[payment-form='true'] input.mysr-form-input[type='text']:focus.mysr-form-input[type='text']:hover {
   box-shadow:
-    0 0 0 1px var(--mpf-pink),
+    0 0 0 1px var(--mpf-accent),
     0 0 0 4px rgba(240, 172, 215, 0.18);
 }
 
@@ -111,7 +114,7 @@
 
 .mpf-theme #mysr-form-form-el#mysr-form-form-el#mysr-form-form-el.mysr-form-moyasarForm[payment-form='true'] input.mysr-form-input:disabled,
 .mpf-theme #mysr-form-form-el#mysr-form-form-el#mysr-form-form-el.mysr-form-moyasarForm[payment-form='true'] input.mysr-form-input[type='text']:disabled {
-  background-color: rgba(255, 255, 255, 0.04);
+  background-color: var(--mpf-disabled);
   color: var(--mpf-muted);
 }
 
@@ -128,7 +131,7 @@
 .mpf-theme #mysr-form-form-el#mysr-form-form-el#mysr-form-form-el.mysr-form-moyasarForm[payment-form='true'] input.mysr-form-input[type='text']:-webkit-autofill:hover,
 .mpf-theme #mysr-form-form-el#mysr-form-form-el#mysr-form-form-el.mysr-form-moyasarForm[payment-form='true'] input.mysr-form-input:autofill {
   -webkit-text-fill-color: var(--mpf-text) !important;
-  caret-color: var(--mpf-pink);
+  caret-color: var(--mpf-accent);
   -webkit-box-shadow:
     0 0 0 1px var(--mpf-line),
     inset 0 0 0 1000px var(--mpf-field) !important;
@@ -144,11 +147,11 @@
 .mpf-theme #mysr-form-form-el#mysr-form-form-el#mysr-form-form-el.mysr-form-moyasarForm[payment-form='true'] input.mysr-form-input[type='text']:-webkit-autofill:focus,
 .mpf-theme #mysr-form-form-el#mysr-form-form-el#mysr-form-form-el.mysr-form-moyasarForm[payment-form='true'] input.mysr-form-input:autofill:focus {
   -webkit-box-shadow:
-    0 0 0 1px var(--mpf-pink),
+    0 0 0 1px var(--mpf-accent),
     0 0 0 4px rgba(240, 172, 215, 0.18),
     inset 0 0 0 1000px var(--mpf-field) !important;
   box-shadow:
-    0 0 0 1px var(--mpf-pink),
+    0 0 0 1px var(--mpf-accent),
     0 0 0 4px rgba(240, 172, 215, 0.18),
     inset 0 0 0 1000px var(--mpf-field) !important;
 }
@@ -197,7 +200,7 @@
   font-family: inherit;
   font-size: 18px;
   font-weight: 800;
-  box-shadow: 0 0 32px 0 rgba(227, 100, 182, 0.2);
+  box-shadow: var(--mpf-cta-shadow, 0 0 32px 0 rgba(227, 100, 182, 0.2));
   transition:
     background-color 0.2s ease,
     box-shadow 0.2s ease;
@@ -206,11 +209,11 @@
 .mpf-theme #mysr-form-form-el#mysr-form-form-el#mysr-form-form-el.mysr-form-moyasarForm[payment-form='true'] .mysr-form-button:hover {
   background-color: var(--mpf-pink-hover);
   color: var(--mpf-on-pink);
-  box-shadow: 0 0 36px 0 rgba(227, 100, 182, 0.32);
+  box-shadow: var(--mpf-cta-shadow-hover, 0 0 36px 0 rgba(227, 100, 182, 0.32));
 }
 
 .mpf-theme #mysr-form-form-el#mysr-form-form-el#mysr-form-form-el.mysr-form-moyasarForm[payment-form='true'] .mysr-form-button:focus-visible {
-  outline: 2px solid var(--mpf-pink);
+  outline: 2px solid var(--mpf-accent);
   outline-offset: 3px;
 }
 
@@ -272,4 +275,30 @@
 /* Moyasar sets its own system font on inner elements; keep the site's Cairo. */
 .mpf-theme .mysr-form-moyasarForm *:not(svg):not(path):not(circle) {
   font-family: inherit !important;
+}
+
+/* --------------------------------- light theme ----------------------------- */
+/* Ovfle palette: navy pay button, teal focus, cool white fields. */
+
+[data-theme='light'] .mpf-theme {
+  --mpf-pink: #11131a;
+  --mpf-pink-hover: #262b37;
+  --mpf-on-pink: #ffffff;
+  --mpf-cta-shadow: 0 10px 24px 0 rgba(17, 19, 26, 0.18);
+  --mpf-cta-shadow-hover: 0 12px 28px 0 rgba(17, 19, 26, 0.24);
+  --mpf-accent: #087a86;
+  --mpf-text: #11131a;
+  --mpf-body: #4c5463;
+  --mpf-muted: #687282;
+  --mpf-error: #b42318;
+  --mpf-field: #ffffff;
+  --mpf-line: #dde8ec;
+  --mpf-line-hover: #bfd0d6;
+  --mpf-disabled: rgba(17, 19, 26, 0.04);
+}
+
+[data-theme='light'] .mpf-theme.mpf-theme--sheet {
+  --mpf-field: #f7fafb;
+  --mpf-line: #d5e0e5;
+  --mpf-line-hover: #bfd0d6;
 }

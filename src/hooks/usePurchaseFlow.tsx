@@ -39,6 +39,8 @@ import {
   type PickupTimeId,
 } from '@/lib/content';
 import { normalizePhone } from '@/lib/format';
+import { useTheme } from '@/hooks/useTheme';
+import type { Theme } from '@/lib/theme';
 import type { CountryCode } from 'libphonenumber-js/min';
 
 /** An add-on the customer chose, with how many of it. */
@@ -119,6 +121,11 @@ type State = Form & {
   dir: 1 | -1;
   /** An API colour key, or a finish id picked in the Finishes section before variants load. */
   color: string;
+  /**
+   * False until the visitor picks a colour. Until then the colour follows the
+   * theme: burgundy on dark, glacier blue on light (DEFAULT_COLOR).
+   */
+  colorTouched: boolean;
   storage: string | null;
   /** Add-on id → how many the customer wants (absent = not selected). */
   addonQty: Record<number, number>;
@@ -141,6 +148,8 @@ type Action =
   | { type: 'close' }
   | { type: 'goto'; step: Step }
   | { type: 'color'; value: string }
+  /** The theme's default colour; ignored once the visitor has picked one. */
+  | { type: 'defaultColor'; value: string }
   | { type: 'storage'; value: string }
   | { type: 'toggleAddon'; id: number }
   | { type: 'addonQty'; id: number; quantity: number }
@@ -155,11 +164,15 @@ type Action =
   | { type: 'created'; order: CreatedOrder; key: string }
   | { type: 'failed'; error: string };
 
+/** Each theme's signature colour (finish ids), matching its hero photo. */
+const DEFAULT_COLOR: Record<Theme, string> = { dark: 'burgundy', light: 'glacier' };
+
 const initialState: State = {
   open: false,
   step: 1,
   dir: 1,
-  color: 'burgundy',
+  color: DEFAULT_COLOR.dark,
+  colorTouched: false,
   storage: null,
   addonQty: {},
   phoneQty: 1,
@@ -203,7 +216,9 @@ function reducer(state: State, action: Action): State {
         error: null,
       };
     case 'color':
-      return { ...state, color: action.value };
+      return { ...state, color: action.value, colorTouched: true };
+    case 'defaultColor':
+      return state.colorTouched || state.color === action.value ? state : { ...state, color: action.value };
     case 'storage':
       return { ...state, storage: action.value };
     case 'toggleAddon':
@@ -232,7 +247,7 @@ function reducer(state: State, action: Action): State {
         ...state,
         cart,
         phoneQty: 1,
-        ...(action.nextColor ? { color: action.nextColor } : {}),
+        ...(action.nextColor ? { color: action.nextColor, colorTouched: true } : {}),
       };
     }
     case 'cartQty': {
@@ -413,6 +428,12 @@ const FlowContext = createContext<FlowApi | null>(null);
 
 export function PurchaseFlowProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, initialState);
+
+  // Until the visitor picks a colour, show the theme's signature one.
+  const theme = useTheme();
+  useEffect(() => {
+    dispatch({ type: 'defaultColor', value: DEFAULT_COLOR[theme] });
+  }, [theme]);
   const triggerRef = useRef<HTMLElement | null>(null);
 
   const [variants, setVariants] = useState<Variant[]>([]);

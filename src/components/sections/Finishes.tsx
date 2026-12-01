@@ -39,24 +39,24 @@ function Swatch({
       className="flex min-h-11 flex-col items-center gap-2"
     >
       <span className={`relative grid ${box} place-items-center`}>
-        <span aria-hidden className="absolute inset-0 rounded-full border-2 border-white/15" />
+        <span aria-hidden className="absolute inset-0 rounded-full border-2 border-fg/15" />
         {selected ? (
           <motion.span
             aria-hidden
             layoutId="finish-ring"
-            className="absolute inset-0 rounded-full border-2 border-white"
+            className="absolute inset-0 rounded-full border-2 border-fg"
             transition={reduced ? { duration: 0.15 } : { duration: 0.4, ease: EASE }}
           />
         ) : null}
         <span
           aria-hidden
-          className={`${inner} rounded-full ring-1 ring-inset ring-white/25`}
+          className={`${inner} rounded-full ring-1 ring-inset ring-fg/25`}
           style={{ backgroundColor: dot }}
         />
       </span>
       {showLabel ? (
         <span
-          className={`text-[12.5px] font-semibold ${selected ? 'text-white' : 'text-body'}`}
+          className={`text-[12.5px] font-semibold ${selected ? 'text-fg' : 'text-body'}`}
         >
           {name}
         </span>
@@ -65,17 +65,23 @@ function Swatch({
   );
 }
 
-/** Apple's front-and-back cut-out for the colour, centred in the photo box. */
+/**
+ * Apple's front-and-back cut-out for the colour, centred in the photo box.
+ * The shots are on black, so in light mode `.photo-stage` gives them a dark
+ * studio panel to fade into (in dark mode it's invisible).
+ */
 function PhoneShot({ src, alt, className }: { src: string; alt: string; className?: string }) {
   return (
-    <div className={`edge-fade relative ${className ?? ''}`}>
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        sizes="(max-width: 1023px) 300px, 531px"
-        className="object-contain"
-      />
+    <div className={`photo-stage relative ${className ?? ''}`}>
+      <div className="edge-fade absolute inset-0">
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes="(max-width: 1023px) 300px, 531px"
+          className="object-contain"
+        />
+      </div>
     </div>
   );
 }
@@ -143,11 +149,11 @@ export function Finishes() {
           </AnimatePresence>
         </RevealItem>
 
-        <RevealItem as="p" className="w-full text-[13px] font-semibold text-pink">
+        <RevealItem as="p" className="w-full text-[13px] font-semibold text-accent">
           <span id="colors-title">{FINISHES_SECTION.eyebrow}</span>
         </RevealItem>
-        <RevealItem className="w-full font-display text-[42px] font-extrabold leading-[1.15] text-white">
-          {heading('font-display text-[42px] font-extrabold leading-[1.15] text-white')}
+        <RevealItem className="w-full font-display text-[42px] font-extrabold leading-[1.15] text-fg">
+          {heading('font-display text-[42px] font-extrabold leading-[1.15] text-fg')}
         </RevealItem>
 
         <RevealItem className="mt-[22px]">{swatches('sm', true)}</RevealItem>
@@ -164,7 +170,8 @@ export function Finishes() {
       </Reveal>
 
       {/* ------------------------------- desktop ------------------------------- */}
-      <Reveal className="hidden h-[700px] items-center lg:flex">
+      {/* min-h, not h: a two-line colour name («الأزرق الجليدي.») must not clip the CTA. */}
+      <Reveal className="hidden min-h-[700px] items-center py-10 lg:flex">
         {/* RTL: the photo leads so it lands on the right, copy on the left. */}
         <RevealItem className="shrink-0">
           <AnimatePresence mode="wait" initial={false}>
@@ -189,7 +196,7 @@ export function Finishes() {
             {FINISHES_SECTION.eyebrow}
           </RevealItem>
           <RevealItem className="mt-5">
-            {heading('text-[clamp(4rem,6.94vw,6.25rem)] font-extrabold leading-[1.6] text-white')}
+            {heading('text-[clamp(4rem,6.94vw,6.25rem)] font-extrabold leading-[1.6] text-fg')}
           </RevealItem>
           <RevealItem as="p" className="mt-5 text-[clamp(1.375rem,2.36vw,2.125rem)] leading-[1.35] text-body">
             {active.caption}

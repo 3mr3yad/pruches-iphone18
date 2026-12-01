@@ -35,12 +35,12 @@ export function Accessories() {
     <section
       id="accessories"
       aria-labelledby="accessories-title"
-      className="flex flex-col items-center bg-bg px-gutter py-section lg:bg-[#0a090a] lg:px-[78px] lg:pb-[45px] lg:pt-12"
+      className="flex flex-col items-center bg-bg px-gutter py-section lg:bg-surface lg:px-[78px] lg:pb-[45px] lg:pt-12"
     >
       <Reveal className="mobile-col flex flex-col items-center">
         <RevealItem
           as="h2"
-          className="w-full text-center font-display text-[42px] font-extrabold leading-[1.15] text-white lg:max-w-[1000px] lg:font-sans lg:text-[clamp(2.875rem,5.21vw,4.6875rem)] lg:leading-[1.08]"
+          className="w-full text-center font-display text-[42px] font-extrabold leading-[1.15] text-fg lg:max-w-[1000px] lg:font-sans lg:text-[clamp(2.875rem,5.21vw,4.6875rem)] lg:leading-[1.08]"
         >
           <span id="accessories-title">{ACCESSORIES_TITLE}</span>
         </RevealItem>
@@ -51,9 +51,9 @@ export function Accessories() {
               key={item.title}
               className={`group flex h-44 flex-col items-start rounded-card border border-line bg-card p-4 transition-[transform,border-color] duration-200 ease-quint lg:h-[clamp(14rem,22.2vw,20rem)] lg:p-8 lg:hover:-translate-y-1 lg:hover:border-line-2 ${item.lgOrder}`}
             >
-              <AccessoryIcon name={item.icon} className="size-[34px] shrink-0 lg:size-[52px]" />
+              <AccessoryIcon name={item.icon} className="size-[34px] shrink-0 text-icon lg:size-[52px]" />
               <div className="mt-auto flex w-full flex-col gap-1 text-start">
-                <p className="text-[15px] font-bold leading-normal text-white lg:text-2xl lg:leading-[1.35]">
+                <p className="text-[15px] font-bold leading-normal text-fg lg:text-2xl lg:leading-[1.35]">
                   {item.title}
                 </p>
                 <p className="text-xs leading-[1.6] text-muted lg:text-base lg:leading-[1.35] lg:text-body">

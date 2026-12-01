@@ -10,13 +10,13 @@ export function Aperture() {
     <>
       <RevealItem
         as="p"
-        className="w-full text-[13px] font-semibold text-pink lg:text-[clamp(1.1875rem,1.94vw,1.75rem)] lg:font-normal lg:leading-[1.35] lg:text-body"
+        className="w-full text-[13px] font-semibold text-accent lg:text-[clamp(1.1875rem,1.94vw,1.75rem)] lg:font-normal lg:leading-[1.35] lg:text-body"
       >
         <span id={variant === 'mobile' ? 'camera-title' : undefined}>{APERTURE.eyebrow}</span>
       </RevealItem>
 
       <RevealItem className="mt-2.5 w-full lg:mt-4">
-        <h2 className="font-display text-[42px] font-extrabold leading-[1.15] text-white lg:text-[clamp(2.875rem,5.21vw,4.6875rem)] lg:leading-[1.2]">
+        <h2 className="font-display text-[42px] font-extrabold leading-[1.15] text-fg lg:text-[clamp(2.875rem,5.21vw,4.6875rem)] lg:leading-[1.2]">
           {APERTURE.titleSolid}
         </h2>
         <OutlinedText
@@ -35,7 +35,7 @@ export function Aperture() {
     <section
       id="camera"
       aria-labelledby="camera-title"
-      className="relative isolate overflow-hidden bg-bg px-gutter py-section lg:min-h-[700px] lg:bg-[#050505] lg:px-[62px] lg:py-[76px]"
+      className="relative isolate overflow-hidden bg-bg px-gutter py-section lg:min-h-[700px] lg:bg-bg lg:px-[62px] lg:py-[76px]"
     >
       <div
         aria-hidden
@@ -55,7 +55,7 @@ export function Aperture() {
           {APERTURE.chips.map((chip) => (
             <span
               key={chip}
-              className="inline-flex h-9 items-center rounded-pill border border-line-2 px-3.5 text-[13px] font-semibold text-[#e8e4df]"
+              className="inline-flex h-9 items-center rounded-pill border border-line-2 px-3.5 text-[13px] font-semibold text-fg-soft"
             >
               {chip}
             </span>
@@ -74,7 +74,7 @@ export function Aperture() {
             {APERTURE.chips.map((chip) => (
               <span
                 key={chip}
-                className="inline-flex items-center justify-center rounded-pill border border-[#3a3a3c] px-[22px] py-2 text-center text-base leading-[1.35] text-body"
+                className="inline-flex items-center justify-center rounded-pill border border-line-3 px-[22px] py-2 text-center text-base leading-[1.35] text-body"
               >
                 {chip}
               </span>

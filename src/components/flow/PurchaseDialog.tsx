@@ -135,7 +135,7 @@ export function PurchaseDialog() {
             animate="show"
             exit="exit"
             onClick={closeFlow}
-            className="absolute inset-0 bg-[rgba(0,0,0,0.62)] md:bg-[rgba(5,4,5,0.79)]"
+            className="absolute inset-0 bg-scrim/[0.62] md:bg-scrim/[0.79]"
           />
 
           {isDesktop ? (
@@ -158,12 +158,12 @@ export function PurchaseDialog() {
                 <div className="flex flex-1 flex-col no-scrollbar items-start gap-4 overflow-y-auto overscroll-contain ps-8 pe-10 pb-6 pt-6 [@media(max-height:860px)]:gap-3 [@media(max-height:860px)]:pb-4 [@media(max-height:860px)]:pt-4">
                   <div className="flex w-full flex-col gap-0.5 text-start">
                     <div className="flex w-full items-center justify-between">
-                      <p className="font-latin text-base text-pink">{PRODUCT_NAME_LATIN}</p>
+                      <p className="font-latin text-base text-accent">{PRODUCT_NAME_LATIN}</p>
                       {step > 1 ? (
                         <button
                           type="button"
                           onClick={back}
-                          className="inline-flex min-h-9 items-center gap-1.5 text-[13px] text-modal-body transition-colors duration-200 ease-quint hover:text-white"
+                          className="inline-flex min-h-9 items-center gap-1.5 text-[13px] text-modal-body transition-colors duration-200 ease-quint hover:text-fg"
                         >
                           <BackArrow />
                           {FLOW.step2.back}
@@ -172,7 +172,7 @@ export function PurchaseDialog() {
                     </div>
                     <h2
                       id={titleId}
-                      className="text-[28px] font-extrabold leading-[1.4] text-white [@media(max-height:860px)]:text-2xl"
+                      className="text-[28px] font-extrabold leading-[1.4] text-fg [@media(max-height:860px)]:text-2xl"
                     >
                       {stepContent.title}
                     </h2>
@@ -189,7 +189,8 @@ export function PurchaseDialog() {
                   </div>
                 </div>
 
-                <div className="relative hidden w-[420px] shrink-0 overflow-hidden bg-modal-rail lg:block">
+                {/* Product shots are on black, so the rail stays dark in both themes. */}
+                <div data-theme="dark" className="relative hidden w-[420px] shrink-0 overflow-hidden bg-modal-rail lg:block">
                   {/* The chosen colour's product shot fills the rail; cross-fades on change. */}
                   <AnimatePresence initial={false}>
                     <motion.div
@@ -222,12 +223,12 @@ export function PurchaseDialog() {
                     type="button"
                     onClick={closeFlow}
                     aria-label={FLOW.close}
-                    className="absolute left-6 top-6 inline-flex size-10 items-center justify-center rounded-pill border border-white/[0.19] bg-[rgba(17,13,17,0.7)] text-white transition-colors duration-200 ease-quint hover:bg-[rgba(17,13,17,0.95)]"
+                    className="absolute left-6 top-6 inline-flex size-10 items-center justify-center rounded-pill border border-fg/[0.19] bg-modal-bg/[0.7] text-fg transition-colors duration-200 ease-quint hover:bg-modal-bg/[0.95]"
                   >
                     <CloseIcon />
                   </button>
                   <div className="absolute inset-x-8 bottom-[70px] flex flex-col items-center gap-2 text-center">
-                    <p className="text-[23px] font-bold text-white">{colorName}.</p>
+                    <p className="text-[23px] font-bold text-fg">{colorName}.</p>
                     <p className="text-[13px] text-modal-body">{activeFinish.caption}</p>
                     {step > 1 && activeStorage ? (
                       <p className="font-latin text-[13px] text-modal-body">
@@ -269,12 +270,12 @@ export function PurchaseDialog() {
                 }}
                 className="flex touch-none items-start justify-center pb-4 pt-2.5"
               >
-                <span aria-hidden className="h-[5px] w-10 rounded-[9px] bg-[#3a3338]" />
+                <span aria-hidden className="h-[5px] w-10 rounded-[9px] bg-line-3" />
               </div>
 
               {/* RTL: thumbnail first (right), close last (left). */}
               <div className="flex w-full items-center gap-3.5">
-                <div className="relative h-[78px] w-16 shrink-0 overflow-hidden rounded-[14px] bg-[#1a1016]">
+                <div data-theme="dark" className="relative h-[78px] w-16 shrink-0 overflow-hidden rounded-[14px] bg-modal-tile">
                   <Image
                     src={activeFinish.image}
                     alt=""
@@ -286,9 +287,9 @@ export function PurchaseDialog() {
                 </div>
                 <div className="flex flex-1 flex-col gap-0.5 text-start">
                   {step > 1 ? (
-                    <p className="text-[11px] font-bold text-pink">{stepContent.kicker}</p>
+                    <p className="text-[11px] font-bold text-accent">{stepContent.kicker}</p>
                   ) : null}
-                  <h2 id={titleId} className="text-xl font-extrabold text-white">
+                  <h2 id={titleId} className="text-xl font-extrabold text-fg">
                     {stepContent.title}
                   </h2>
                   <p className="text-[13px] text-body">
@@ -300,7 +301,7 @@ export function PurchaseDialog() {
                     type="button"
                     onClick={closeFlow}
                     aria-label={FLOW.close}
-                    className="inline-flex size-10 items-center justify-center rounded-pill bg-white/[0.06] text-white"
+                    className="inline-flex size-10 items-center justify-center rounded-pill bg-fg/[0.06] text-fg"
                   >
                     <CloseIcon size={16} />
                   </button>
@@ -309,7 +310,7 @@ export function PurchaseDialog() {
                       type="button"
                       onClick={back}
                       aria-label={FLOW.step2.back}
-                      className="inline-flex size-10 items-center justify-center rounded-pill bg-white/[0.06] text-body"
+                      className="inline-flex size-10 items-center justify-center rounded-pill bg-fg/[0.06] text-body"
                     >
                       <BackArrow />
                     </button>

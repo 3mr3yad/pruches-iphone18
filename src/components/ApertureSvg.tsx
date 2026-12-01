@@ -96,7 +96,7 @@ export function ApertureSvg({ className }: { className?: string }) {
   const coreGradId = `iris-core-${uid}`;
 
   return (
-    <div ref={wrapRef} className={`relative ${className ?? ''}`}>
+    <div ref={wrapRef} data-theme="dark" className={`relative ${className ?? ''}`}>
       <motion.svg
         viewBox="0 0 200 200"
         role="img"
@@ -112,14 +112,14 @@ export function ApertureSvg({ className }: { className?: string }) {
             <circle cx={C} cy={C} r={R_HOUSING} />
           </clipPath>
           <linearGradient id={bladeGradId} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#3B2430" />
-            <stop offset="55%" stopColor="#241720" />
-            <stop offset="100%" stopColor="#150F13" />
+            <stop offset="0%" style={{ stopColor: 'var(--aperture-blade-1, #3B2430)' }} />
+            <stop offset="55%" style={{ stopColor: 'var(--aperture-blade-2, #241720)' }} />
+            <stop offset="100%" style={{ stopColor: 'var(--aperture-blade-3, #150F13)' }} />
           </linearGradient>
           <radialGradient id={coreGradId}>
-            <stop offset="0%" stopColor="#F0ACD7" stopOpacity="0.9" />
-            <stop offset="60%" stopColor="#784760" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#784760" stopOpacity="0" />
+            <stop offset="0%" style={{ stopColor: 'rgb(var(--c-accent))' }} stopOpacity="0.9" />
+            <stop offset="60%" style={{ stopColor: 'rgb(var(--c-plum-line))' }} stopOpacity="0.35" />
+            <stop offset="100%" style={{ stopColor: 'rgb(var(--c-plum-line))' }} stopOpacity="0" />
           </radialGradient>
         </defs>
 
@@ -134,7 +134,7 @@ export function ApertureSvg({ className }: { className?: string }) {
                 <motion.path
                   d={d as MotionValue<string>}
                   fill={`url(#${bladeGradId})`}
-                  stroke="rgba(240,172,215,0.22)"
+                  style={{ stroke: 'rgb(var(--c-accent) / 0.22)' }}
                   strokeWidth={0.8}
                 />
               </g>
@@ -150,7 +150,7 @@ export function ApertureSvg({ className }: { className?: string }) {
           cy={C}
           r={R_HOUSING + 14}
           fill="none"
-          stroke="rgba(240,172,215,0.18)"
+          style={{ stroke: 'rgb(var(--c-accent) / 0.18)' }}
           strokeWidth={1}
           strokeDasharray="2 6"
         />
