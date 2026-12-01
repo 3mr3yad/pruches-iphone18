@@ -123,7 +123,7 @@ export function PaymentResult() {
             animate="show"
             exit="exit"
             onClick={phase === 'verifying' ? undefined : close}
-            className="absolute inset-0 bg-[rgba(5,4,5,0.85)]"
+            className="absolute inset-0 bg-scrim/[0.85]"
           />
           <div className="absolute inset-0 grid place-items-center p-gutter">
             <motion.div
@@ -141,7 +141,7 @@ export function PaymentResult() {
             >
               <StatusIcon phase={phase} />
               <div className="flex flex-col gap-2" aria-live="polite">
-                <h2 id={titleId} className="text-2xl font-extrabold text-white md:text-[28px]">
+                <h2 id={titleId} className="text-2xl font-extrabold text-fg md:text-[28px]">
                   {title}
                 </h2>
                 {sub ? <p className="text-[15px] leading-[1.8] text-modal-body">{sub}</p> : null}
@@ -156,12 +156,12 @@ export function PaymentResult() {
               <div className="flex w-full flex-col gap-2 rounded-2xl border border-modal-tile-line bg-modal-tile px-4 py-3.5">
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-body">{FLOW.result.orderLabel}</span>
-                  <bdi className="font-latin text-white">{ret.orderNumber}</bdi>
+                  <bdi className="font-latin text-fg">{ret.orderNumber}</bdi>
                 </div>
                 {order?.amount ? (
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-body">{FLOW.step3.totalLabel}</span>
-                    <span className="font-bold text-white">
+                    <span className="font-bold text-fg">
                       {formatHalalas(order.amount)} {RIYAL}
                     </span>
                   </div>
@@ -174,7 +174,7 @@ export function PaymentResult() {
                     href={invoiceUrl(ret.orderNumber, ret.paymentId)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-pill bg-pink text-base font-bold text-on-pink shadow-cta outline-offset-2 transition-[filter] duration-200 hover:brightness-105 lg:text-[18px]"
+                    className="inline-flex h-[52px] w-full items-center justify-center gap-2 rounded-pill bg-primary text-base font-bold text-on-primary shadow-cta outline-offset-2 transition-[filter] duration-200 hover:brightness-105 lg:text-[18px]"
                   >
                     <svg viewBox="0 0 24 24" width={20} height={20} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
                       <path d="M7 3h7l5 5v13H7z" />
@@ -186,7 +186,7 @@ export function PaymentResult() {
                   <button
                     type="button"
                     onClick={close}
-                    className="min-h-11 text-sm text-modal-body transition-colors hover:text-white"
+                    className="min-h-11 text-sm text-modal-body transition-colors hover:text-fg"
                   >
                     {FLOW.result.done}
                   </button>
@@ -207,7 +207,7 @@ export function PaymentResult() {
                   <button
                     type="button"
                     onClick={close}
-                    className="min-h-11 text-sm text-modal-body transition-colors hover:text-white"
+                    className="min-h-11 text-sm text-modal-body transition-colors hover:text-fg"
                   >
                     {FLOW.close}
                   </button>
@@ -224,7 +224,7 @@ export function PaymentResult() {
 function StatusIcon({ phase }: { phase: Phase }) {
   if (phase === 'verifying') {
     return (
-      <span className="grid size-16 place-items-center rounded-full bg-pink/10 text-pink">
+      <span className="grid size-16 place-items-center rounded-full bg-accent/10 text-accent">
         <Spinner className="size-7" />
       </span>
     );
@@ -235,7 +235,7 @@ function StatusIcon({ phase }: { phase: Phase }) {
     <span
       aria-hidden
       className={`grid size-16 place-items-center rounded-full ${
-        ok ? 'bg-[#4ADE80]/15 text-[#4ADE80]' : pending ? 'bg-pink/10 text-pink' : 'bg-[#E36B6B]/15 text-[#F5A3A3]'
+        ok ? 'bg-success/15 text-success' : pending ? 'bg-accent/10 text-accent' : 'bg-danger/15 text-danger-fg'
       }`}
     >
       <svg viewBox="0 0 24 24" width={28} height={28} fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">

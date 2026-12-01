@@ -27,21 +27,21 @@ export function FinalCta({ sentinelRef }: { sentinelRef?: React.RefObject<HTMLDi
       <Reveal className="mobile-col flex flex-col items-center text-center lg:max-w-[1200px]">
         <RevealItem
           as="p"
-          className="font-latin text-xl text-pink lg:text-[clamp(2rem,3.40vw,3.0625rem)] lg:font-extrabold lg:leading-[1.2] lg:text-[#945475]"
+          className="font-latin text-xl text-accent lg:text-[clamp(2rem,3.40vw,3.0625rem)] lg:font-extrabold lg:leading-[1.2] lg:text-accent-deep"
         >
           {PRODUCT_NAME_LATIN}
         </RevealItem>
 
         <RevealItem
           as="h2"
-          className="mt-1 text-[34px] font-extrabold leading-[1.35] text-white lg:mt-2 lg:text-[clamp(2.875rem,5.21vw,4.6875rem)] lg:leading-[1.6]"
+          className="mt-1 text-[34px] font-extrabold leading-[1.35] text-fg lg:mt-2 lg:text-[clamp(2.875rem,5.21vw,4.6875rem)] lg:leading-[1.6]"
         >
           <span id="final-cta-title">{FINAL_CTA.title}</span>
         </RevealItem>
 
-        <RevealItem as="p" className="mt-2.5 text-[15px] text-body lg:mt-6 lg:text-[clamp(1.25rem,2.08vw,1.875rem)] lg:leading-[1.35] lg:text-white">
+        <RevealItem as="p" className="mt-2.5 text-[15px] text-body lg:mt-6 lg:text-[clamp(1.25rem,2.08vw,1.875rem)] lg:leading-[1.35] lg:text-fg">
           {FINAL_CTA.priceLead}
-          <strong className="font-bold text-white lg:text-[clamp(1.3125rem,2.22vw,2rem)]">
+          <strong className="font-bold text-fg lg:text-[clamp(1.3125rem,2.22vw,2rem)]">
             {PRICE_WAFI} {RIYAL}
           </strong>
         </RevealItem>

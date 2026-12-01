@@ -163,7 +163,7 @@ export function StepPayment({ variant }: { variant: 'sheet' | 'modal' }) {
       >
         <div className="flex items-center justify-between text-sm">
           <span className="text-body">{FLOW.step3.orderLabel}</span>
-          <bdi className="font-latin text-white">{order.order_number}</bdi>
+          <bdi className="font-latin text-fg">{order.order_number}</bdi>
         </div>
         {phoneLines.length ? (
           <div className="flex flex-col gap-1 text-[13px]">
@@ -197,32 +197,32 @@ export function StepPayment({ variant }: { variant: 'sheet' | 'modal' }) {
         ) : null}
         <div className="flex items-center justify-between">
           <span className="text-sm text-body">{FLOW.step3.totalLabel}</span>
-          <span className="text-xl font-extrabold text-white">
+          <span className="text-xl font-extrabold text-fg">
             {formatHalalas(order.amount)} {RIYAL}
           </span>
         </div>
       </div>
 
       {!PUBLISHABLE_KEY ? (
-        <p role="alert" className="rounded-2xl border border-[#E36B6B]/40 bg-[#E36B6B]/10 px-4 py-3 text-sm text-[#F5A3A3]">
+        <p role="alert" className="rounded-2xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger-fg">
           {FLOW.step3.missingKey}
         </p>
       ) : (
         <>
           {status === 'loading' ? (
             <p role="status" className="flex items-center justify-center gap-3 py-4 text-sm text-body">
-              <Spinner className="text-pink" />
+              <Spinner className="text-accent" />
               {FLOW.step3.loading}
             </p>
           ) : null}
           {status === 'error' ? (
-            <p role="alert" className="rounded-2xl border border-[#E36B6B]/40 bg-[#E36B6B]/10 px-4 py-3 text-sm text-[#F5A3A3]">
+            <p role="alert" className="rounded-2xl border border-danger/40 bg-danger/10 px-4 py-3 text-sm text-danger-fg">
               {FLOW.step3.loadError}
             </p>
           ) : null}
           {/* Moyasar's form, re-skinned in the flow's colours by moyasar-theme.css (styling only). */}
           <div
-            className={`mpf-theme rounded-2xl border p-4 text-white ${
+            className={`mpf-theme rounded-2xl border p-4 text-fg ${
               isModal ? 'border-modal-tile-line bg-modal-tile' : 'mpf-theme--sheet border-line bg-card'
             } ${status === 'ready' ? '' : 'hidden'}`}
             dir="rtl"
@@ -257,7 +257,7 @@ function SummaryLine({
       <span className="flex min-w-0 items-start gap-2">
         <QtyBadge quantity={quantity} />
         <span className="flex min-w-0 flex-col gap-0.5">
-          <span className="text-white">{name}</span>
+          <span className="text-fg">{name}</span>
           {quantity > 1 ? (
             <span className="text-[11px] text-muted">
               {formatHalalas(unitPrice)} {RIYAL} {FLOW.step3.perPiece}
@@ -265,7 +265,7 @@ function SummaryLine({
           ) : null}
         </span>
       </span>
-      <span className="shrink-0 text-white">
+      <span className="shrink-0 text-fg">
         {formatHalalas(unitPrice * quantity)} {RIYAL}
       </span>
     </div>
@@ -279,7 +279,7 @@ function QtyBadge({ quantity }: { quantity: number }) {
     <span
       dir="ltr"
       aria-label={`${FLOW.step1.quantity} ${quantity}`}
-      className="mt-px inline-flex h-5 min-w-7 shrink-0 items-center justify-center rounded-full bg-pink px-1.5 font-latin text-[11px] font-extrabold leading-none text-on-pink"
+      className="mt-px inline-flex h-5 min-w-7 shrink-0 items-center justify-center rounded-full bg-primary px-1.5 font-latin text-[11px] font-extrabold leading-none text-on-primary"
     >
       {quantity}×
     </span>

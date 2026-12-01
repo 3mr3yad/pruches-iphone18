@@ -50,7 +50,7 @@ export function RadioMark({ selected, className = '' }: { selected: boolean; cla
     <span
       aria-hidden
       className={`grid size-[18px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors duration-200 ease-quint ${
-        selected ? 'border-pink' : 'border-white/30'
+        selected ? 'border-accent' : 'border-fg/30'
       } ${className}`}
     >
       <AnimatePresence initial={false}>
@@ -61,7 +61,7 @@ export function RadioMark({ selected, className = '' }: { selected: boolean; cla
             animate={reduced ? { opacity: 1 } : { scale: 1 }}
             exit={reduced ? { opacity: 0 } : { scale: 0 }}
             transition={reduced ? { duration: 0.15 } : { type: 'spring', stiffness: 520, damping: 26 }}
-            className="size-2 rounded-full bg-pink"
+            className="size-2 rounded-full bg-primary"
           />
         ) : null}
       </AnimatePresence>
@@ -104,10 +104,10 @@ export function OptionTile({
   const base =
     variant === 'sheet'
       ? selected
-        ? 'border-2 border-pink bg-pink/[0.08]'
+        ? 'border-2 border-accent bg-accent/[0.08]'
         : 'border border-line-2 bg-card'
       : selected
-        ? 'border-[1.5px] border-pink bg-modal-tile-on'
+        ? 'border-[1.5px] border-accent bg-modal-tile-on'
         : 'border border-modal-tile-line bg-modal-tile';
 
   return (

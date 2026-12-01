@@ -22,13 +22,13 @@ export function Faq() {
       <Reveal className="mobile-col">
         <RevealItem
           as="h2"
-          className="w-full text-center font-display text-[42px] font-extrabold leading-[1.15] text-white lg:font-sans lg:text-[clamp(2.875rem,5.21vw,4.6875rem)] lg:leading-[1.08]"
+          className="w-full text-center font-display text-[42px] font-extrabold leading-[1.15] text-fg lg:font-sans lg:text-[clamp(2.875rem,5.21vw,4.6875rem)] lg:leading-[1.08]"
         >
           <span id="faq-title">{FAQ_TITLE}</span>
         </RevealItem>
 
         <RevealItem className="mt-[22px] w-full lg:mt-6">
-          <div aria-hidden className="hidden h-0.5 w-full bg-[#282528] lg:block" />
+          <div aria-hidden className="hidden h-0.5 w-full bg-line-2 lg:block" />
           <ul className="w-full">
             {FAQ.map((item, index) => {
               const isOpen = index === openIndex;
@@ -36,7 +36,7 @@ export function Faq() {
               const panelId = `${base}-faq-a${index}`;
 
               return (
-                <li key={item.q} className="w-full border-t border-line-2 lg:border-t-0 lg:border-b-2 lg:border-b-[#282528]">
+                <li key={item.q} className="w-full border-t border-line-2 lg:border-t-0 lg:border-b-2 lg:border-b-line-2">
                   <h3>
                     <button
                       type="button"
@@ -48,22 +48,20 @@ export function Faq() {
                     >
                       <motion.span
                         aria-hidden
-                        animate={{
-                          rotate: isOpen && !reduced ? 180 : 0,
-                          backgroundColor: isOpen ? '#F0ACD7' : 'rgba(0,0,0,0)',
-                          color: isOpen ? '#100C10' : '#B9B6B9',
-                          borderColor: isOpen ? '#F0ACD7' : '#2A2A2D',
-                        }}
+                        animate={{ rotate: isOpen && !reduced ? 180 : 0 }}
                         transition={{ duration: reduced ? 0.15 : 0.25, ease: EASE }}
+                        // Colours are theme tokens, so they change by class
+                        // (CSS transition) — motion can't interpolate CSS vars.
                         // An explicit square at every breakpoint: `size-auto`
-                        // let the glyph set the width, and motion's inline
-                        // background beat `bg-transparent`, so the toggle came
-                        // out as a tall capsule instead of a circle.
-                        className="grid size-[30px] shrink-0 place-items-center rounded-full border text-lg leading-none lg:size-11 lg:text-[clamp(1.375rem,1.94vw,1.75rem)]"
+                        // let the glyph set the width, so the toggle came out
+                        // as a tall capsule instead of a circle.
+                        className={`grid size-[30px] shrink-0 place-items-center rounded-full border text-lg leading-none transition-colors duration-[250ms] ease-quint lg:size-11 lg:text-[clamp(1.375rem,1.94vw,1.75rem)] ${
+                          isOpen ? 'border-primary bg-primary text-on-primary' : 'border-line-2 bg-transparent text-body'
+                        }`}
                       >
                         {isOpen ? '−' : '+'}
                       </motion.span>
-                      <span className="flex-1 text-[15.5px] font-bold text-white lg:text-[clamp(1.25rem,2.01vw,1.8125rem)] lg:leading-[1.35]">
+                      <span className="flex-1 text-[15.5px] font-bold text-fg lg:text-[clamp(1.25rem,2.01vw,1.8125rem)] lg:leading-[1.35]">
                         {item.q}
                       </span>
                     </button>

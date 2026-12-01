@@ -9,21 +9,278 @@
     --font-changa: 'Changa';
     --font-anton: 'Anton';
     --font-poppins: 'Poppins';
-    --bg: #000000;
-    /* The page itself, behind the sections (sections keep --bg / their own colours). */
-    --page-bg: #0b0b0d;
-    --surface: #0b0b0c;
-    --card: #111112;
-    --line: #1f1f21;
-    --line-2: #2a2a2d;
-    --pink: #f0acd7;
-    --on-pink: #100c10;
-    --plum: #291520;
-    --plum-2: #4a2236;
-    --text: #ffffff;
-    --body: #b9b6b9;
-    --muted: #8e848e;
     --header-h: 60px;
+  }
+
+  /*
+   * Theme tokens, as "R G B" so Tailwind can add opacity (tailwind.config.ts).
+   * Dark is the default and keeps the original Figma values. Both themes are
+   * also attribute scopes: `data-theme="dark"` on any element forces dark
+   * tokens inside it (used for the product-photo panels in light mode).
+   */
+  :root,
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --c-bg: 0 0 0;
+    --c-page: 11 11 13;
+    --c-surface: 11 11 12;
+    --c-card: 17 17 18;
+    --c-line: 31 31 33;
+    --c-line-2: 42 42 45;
+    --c-line-3: 58 58 60;
+    --c-glass: 8 7 8;
+    --c-scrim: 5 4 5;
+    --scrim-k: 1;
+
+    --c-fg: 255 255 255;
+    --c-fg-soft: 232 228 223;
+    --c-body: 185 182 185;
+    --c-muted: 142 132 142;
+    --c-warm: 138 132 124;
+    --c-warm-2: 163 157 149;
+    --c-cool: 201 219 236;
+    --c-icon: 217 212 205;
+
+    --c-primary: 240 172 215;
+    --c-on-primary: 16 12 16;
+    --c-accent: 240 172 215;
+    --c-accent-deep: 148 84 117;
+    --c-plum: 41 21 32;
+    --c-plum-2: 74 34 54;
+    --c-plum-mid: 54 31 44;
+    --c-plum-deep: 20 12 17;
+    --c-plum-line: 120 71 96;
+
+    --c-contrast: 255 255 255;
+    --c-on-contrast: 5 5 5;
+
+    --c-danger: 227 107 107;
+    --c-danger-fg: 245 163 163;
+    --c-success: 74 222 128;
+    --c-invalid: 240 172 215;
+    --c-wordmark: 255 255 255;
+
+    --c-modal-bg: 16 12 16;
+    --c-modal-line: 84 50 71;
+    --c-modal-rail: 8 7 8;
+    --c-modal-tile: 23 17 22;
+    --c-modal-tile-line: 48 37 46;
+    --c-modal-tile-on: 41 27 38;
+    --c-modal-body: 187 179 187;
+    --c-sheet: 14 12 14;
+    --c-sheet-line: 42 34 40;
+
+    --shadow-modal: 0px 32px 100px 0px rgba(0, 0, 0, 0.7);
+    --shadow-price-card: 0px 24px 72px 0px rgba(0, 0, 0, 0.5);
+    --shadow-popover: 0 18px 48px rgba(0, 0, 0, 0.6);
+    --shadow-cta: 0px 0px 32px 0px rgba(227, 100, 182, 0.2);
+
+    /* Glows and card gradients: whole background values per theme. */
+    --glow-hero: radial-gradient(
+      closest-side,
+      rgba(149, 89, 120, 0.32) 0%,
+      rgba(75, 45, 60, 0.16) 50%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    --glow-hero-desktop: radial-gradient(
+      closest-side,
+      rgba(74, 32, 59, 1) 0%,
+      rgba(42, 21, 35, 1) 50%,
+      rgba(25, 15, 22, 1) 75%,
+      rgba(9, 9, 10, 1) 100%
+    );
+    --glow-aperture: radial-gradient(
+      closest-side,
+      rgba(120, 52, 79, 0.35) 0%,
+      rgba(60, 26, 40, 0.175) 50%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    --glow-final: radial-gradient(
+      720px 690px at 50% 100%,
+      rgba(72, 18, 28, 1) 0%,
+      rgba(36, 9, 14, 1) 50%,
+      rgba(18, 5, 7, 1) 75%,
+      rgba(9, 2, 4, 1) 87.5%,
+      rgba(0, 0, 0, 1) 100%
+    );
+    --glow-final-mobile: radial-gradient(
+      closest-side,
+      rgba(149, 89, 120, 0.4) 0%,
+      rgba(75, 45, 60, 0.2) 50%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    --wafi-card: linear-gradient(136.5deg, #4a2236 14.286%, #1a0f15 64.286%);
+    --wafi-card-desktop: linear-gradient(
+      148.7deg,
+      rgba(183, 124, 153, 0.38) 0%,
+      rgba(17, 17, 18, 0.922) 60%
+    );
+  }
+
+  /*
+   * Light = the Ovfle identity (ovfle-brand kit, ovfle.wafi.sa): a cool white
+   * page, navy ink and navy pill buttons, teal for highlights, links and focus,
+   * ice-tinted surfaces and soft navy-tinted shadows.
+   *   navy #11131A · sky #7DE6EE · sky-deep #3FC9D6 · ice #E6FAFC
+   *   page #F4F8FA · teal #0B8C99 (text uses #087A86, ≈5:1 on white)
+   * Contrast on the page: fg ≈ 17:1, body ≈ 7.4:1, muted ≈ 4.7:1, accent ≈ 4.8:1.
+   */
+  [data-theme='light'] {
+    color-scheme: light;
+    --c-bg: 255 255 255;
+    --c-page: 244 248 250;
+    --c-surface: 238 245 248;
+    --c-card: 255 255 255;
+    --c-line: 226 234 238;
+    --c-line-2: 213 224 229;
+    --c-line-3: 190 206 213;
+    --c-glass: 255 255 255;
+    --c-scrim: 17 19 26;
+    --scrim-k: 0.62;
+
+    --c-fg: 17 19 26;
+    --c-fg-soft: 42 47 58;
+    --c-body: 76 84 99;
+    --c-muted: 104 114 130;
+    --c-warm: 104 114 130;
+    --c-warm-2: 96 106 121;
+    --c-cool: 76 84 99;
+    --c-icon: 11 140 153;
+
+    --c-primary: 17 19 26;
+    --c-on-primary: 255 255 255;
+    --c-accent: 8 122 134;
+    --c-accent-deep: 6 101 112;
+    /* "plum" surfaces become Ovfle ice. */
+    --c-plum: 230 250 252;
+    --c-plum-2: 204 241 245;
+    --c-plum-mid: 220 246 249;
+    --c-plum-deep: 240 251 252;
+    --c-plum-line: 176 226 232;
+
+    --c-contrast: 17 19 26;
+    --c-on-contrast: 255 255 255;
+
+    --c-danger: 220 70 70;
+    --c-danger-fg: 180 35 24;
+    --c-success: 21 128 61;
+    --c-invalid: 180 35 24;
+    --c-wordmark: 17 19 26;
+
+    --c-modal-bg: 255 255 255;
+    --c-modal-line: 220 232 236;
+    --c-modal-rail: 238 245 248;
+    --c-modal-tile: 247 250 251;
+    --c-modal-tile-line: 222 232 236;
+    --c-modal-tile-on: 236 250 252;
+    --c-modal-body: 76 84 99;
+    --c-sheet: 255 255 255;
+    --c-sheet-line: 222 232 236;
+
+    --shadow-modal: 0px 30px 80px 0px rgba(17, 19, 26, 0.14);
+    --shadow-price-card: 0px 18px 48px 0px rgba(17, 19, 26, 0.08);
+    --shadow-popover: 0 18px 44px rgba(17, 19, 26, 0.14);
+    --shadow-cta: 0px 10px 24px 0px rgba(17, 19, 26, 0.18);
+
+    /* Glows and card gradients: whole background values per theme. */
+    --glow-hero: radial-gradient(
+      closest-side,
+      rgba(125, 230, 238, 0.3) 0%,
+      rgba(125, 230, 238, 0.1) 50%,
+      rgba(125, 230, 238, 0) 100%
+    );
+    --glow-hero-desktop: radial-gradient(
+      closest-side,
+      rgba(125, 230, 238, 0.35) 0%,
+      rgba(230, 250, 252, 0.7) 60%,
+      rgb(var(--c-bg)) 100%
+    );
+    --glow-aperture: radial-gradient(
+      closest-side,
+      rgba(125, 230, 238, 0.32) 0%,
+      rgba(125, 230, 238, 0.1) 50%,
+      rgba(125, 230, 238, 0) 100%
+    );
+    --glow-final: radial-gradient(
+      720px 690px at 50% 100%,
+      rgba(125, 230, 238, 0.42) 0%,
+      rgba(186, 240, 245, 0.4) 45%,
+      rgba(230, 250, 252, 0.5) 75%,
+      rgb(var(--c-page)) 100%
+    );
+    --glow-final-mobile: radial-gradient(
+      closest-side,
+      rgba(125, 230, 238, 0.36) 0%,
+      rgba(125, 230, 238, 0.12) 50%,
+      rgba(125, 230, 238, 0) 100%
+    );
+    --wafi-card: linear-gradient(150deg, #e6fafc 0%, #ffffff 60%);
+    --wafi-card-desktop: linear-gradient(150deg, rgba(125, 230, 238, 0.16) 0%, rgba(255, 255, 255, 0.98) 55%);
+  }
+
+  /*
+   * Dark panels inside the light theme (the hero, the product-photo panels,
+   * the footer): Ovfle's own dark style — navy with sky accents, like the
+   * footer of ovfle.wafi.sa — instead of the pink of the dark theme. The
+   * hero shows the glacier-blue photo here, so its glow turns blue too.
+   */
+  [data-theme='light'] [data-theme='dark'] {
+    --c-bg: 13 15 21;
+    --c-page: 17 19 26;
+    --c-surface: 17 19 26;
+    --c-card: 22 25 33;
+    --c-line: 34 39 50;
+    --c-line-2: 45 51 64;
+    --c-line-3: 62 69 84;
+    --c-glass: 17 19 26;
+
+    --c-body: 184 192 204;
+    --c-muted: 138 148 163;
+    --c-modal-body: 184 192 204;
+    --c-warm: 138 148 163;
+    --c-warm-2: 150 160 175;
+
+    --c-primary: 125 230 238;
+    --c-on-primary: 17 19 26;
+    --c-accent: 125 230 238;
+    --c-accent-deep: 63 201 214;
+    --c-icon: 125 230 238;
+    --c-plum: 16 42 50;
+    --c-plum-2: 20 58 68;
+    --c-plum-mid: 18 48 57;
+    --c-plum-deep: 14 30 37;
+    --c-plum-line: 38 98 110;
+    --c-invalid: 245 163 163;
+    --c-wordmark: 125 230 238;
+
+    --c-modal-bg: 17 19 26;
+    --c-modal-line: 38 84 95;
+    --c-modal-rail: 11 13 18;
+    --c-modal-tile: 22 25 33;
+    --c-modal-tile-line: 45 51 64;
+    --c-modal-tile-on: 18 48 57;
+
+    --shadow-cta: 0px 0px 32px 0px rgba(125, 230, 238, 0.22);
+
+    /* ApertureSvg blades (dark uses its built-in plum fallbacks). */
+    --aperture-blade-1: #1f2c38;
+    --aperture-blade-2: #151d27;
+    --aperture-blade-3: #0c1017;
+
+    /* Hero glow behind the glacier-blue photo (dark keeps the burgundy plum). */
+    --glow-hero: radial-gradient(
+      closest-side,
+      rgba(96, 150, 196, 0.34) 0%,
+      rgba(48, 84, 118, 0.16) 50%,
+      rgba(0, 0, 0, 0) 100%
+    );
+    --glow-hero-desktop: radial-gradient(
+      closest-side,
+      rgba(34, 60, 86, 1) 0%,
+      rgba(21, 36, 52, 1) 50%,
+      rgba(15, 22, 32, 1) 75%,
+      rgba(13, 15, 21, 1) 100%
+    );
   }
 
   @media (min-width: 1024px) {
@@ -33,7 +290,7 @@
   }
 
   html {
-    background-color: var(--page-bg);
+    background-color: rgb(var(--c-page));
     /* Anchor links land below the fixed header. */
     scroll-padding-top: var(--header-h);
     scroll-behavior: smooth;
@@ -47,8 +304,8 @@
   }
 
   body {
-    background-color: var(--page-bg);
-    color: var(--text);
+    background-color: rgb(var(--c-page));
+    color: rgb(var(--c-fg));
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -60,7 +317,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--pink);
+    outline: 2px solid rgb(var(--c-accent));
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -93,7 +350,7 @@
   /* Outlined display text — «فتحة عدسة واحدة.» */
   .text-outline {
     color: transparent;
-    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.45);
+    -webkit-text-stroke: 1.5px rgb(var(--c-fg) / 0.45);
     paint-order: stroke fill;
   }
 
@@ -105,31 +362,15 @@
 
   /* Plum radial glow behind the hero product, matching the Figma gradients. */
   .glow-hero {
-    background: radial-gradient(
-      closest-side,
-      rgba(149, 89, 120, 0.32) 0%,
-      rgba(75, 45, 60, 0.16) 50%,
-      rgba(0, 0, 0, 0) 100%
-    );
+    background: var(--glow-hero);
   }
 
   .glow-hero-desktop {
-    background: radial-gradient(
-      closest-side,
-      rgba(74, 32, 59, 1) 0%,
-      rgba(42, 21, 35, 1) 50%,
-      rgba(25, 15, 22, 1) 75%,
-      rgba(9, 9, 10, 1) 100%
-    );
+    background: var(--glow-hero-desktop);
   }
 
   .glow-aperture {
-    background: radial-gradient(
-      closest-side,
-      rgba(120, 52, 79, 0.35) 0%,
-      rgba(60, 26, 40, 0.175) 50%,
-      rgba(0, 0, 0, 0) 100%
-    );
+    background: var(--glow-aperture);
   }
 
   /*
@@ -139,23 +380,11 @@
    * the vertical radius to 0 and the gradient disappears entirely.
    */
   .glow-final {
-    background: radial-gradient(
-      720px 690px at 50% 100%,
-      rgba(72, 18, 28, 1) 0%,
-      rgba(36, 9, 14, 1) 50%,
-      rgba(18, 5, 7, 1) 75%,
-      rgba(9, 2, 4, 1) 87.5%,
-      rgba(0, 0, 0, 1) 100%
-    );
+    background: var(--glow-final);
   }
 
   .glow-final-mobile {
-    background: radial-gradient(
-      closest-side,
-      rgba(149, 89, 120, 0.4) 0%,
-      rgba(75, 45, 60, 0.2) 50%,
-      rgba(0, 0, 0, 0) 100%
-    );
+    background: var(--glow-final-mobile);
   }
 
   /*
@@ -199,16 +428,12 @@
 
   /* Wafi price card: pink gradient border with a slow light sweep. */
   .wafi-card {
-    background-image: linear-gradient(136.5deg, #4a2236 14.286%, #1a0f15 64.286%);
+    background-image: var(--wafi-card);
   }
 
   @media (min-width: 1024px) {
     .wafi-card-desktop {
-      background-image: linear-gradient(
-        148.7deg,
-        rgba(183, 124, 153, 0.38) 0%,
-        rgba(17, 17, 18, 0.922) 60%
-      );
+      background-image: var(--wafi-card-desktop);
     }
   }
 
@@ -229,8 +454,8 @@
   .autofill-dark:-webkit-autofill:hover,
   .autofill-dark:-webkit-autofill:focus,
   .autofill-dark:autofill {
-    -webkit-text-fill-color: #ffffff !important;
-    caret-color: #f0acd7;
+    -webkit-text-fill-color: rgb(var(--c-fg)) !important;
+    caret-color: rgb(var(--c-accent));
     -webkit-box-shadow: inset 0 0 0 1000px var(--autofill-bg, #171116) !important;
     box-shadow: inset 0 0 0 1000px var(--autofill-bg, #171116) !important;
     transition:
@@ -252,4 +477,108 @@
       linear-gradient(to bottom, transparent, #000 5%, #000 92%, transparent);
     mask-composite: intersect;
   }
+}
+
+/* ------------------------------- light theme ------------------------------- */
+/* Glows and card gradients come from per-theme variables in the token blocks above. */
+@layer components {
+
+
+
+
+
+
+
+  /*
+   * Product photos shot on black (the colour cut-outs) can't sit on a light
+   * page, so in light mode they get a dark studio panel to fade into. In dark
+   * mode the panel is invisible and nothing changes.
+   */
+  .photo-stage {
+    border-radius: 28px;
+  }
+
+  [data-theme='light'] .photo-stage {
+    /* Black at the centre to meet the photo, Ovfle navy at the edges. */
+    background: radial-gradient(closest-side, #07080b 0%, #11131a 100%);
+    box-shadow: var(--shadow-price-card);
+  }
+
+  /* Desktop puts the photo flush with the page edge; inset the panel from it. */
+  @media (min-width: 1024px) {
+    [data-theme='light'] .photo-stage {
+      margin-inline-start: 24px;
+    }
+  }
+}
+
+/* Theme switch: a quick cross-fade where the browser supports it. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/*
+ * ThemeToggle icons: a sun while dark (switch to light), a moon while light.
+ * Driven by [data-theme] so it's right on first paint, before hydration.
+ */
+.theme-icon {
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
+}
+
+.theme-icon--moon,
+[data-theme='light'] .theme-icon--sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+[data-theme='light'] .theme-icon--moon {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon {
+    transition: none;
+  }
+}
+
+/*
+ * Light mode: the hero (dark studio photography) becomes an inset rounded
+ * tile below the header, so it reads as a photo panel on a light page rather
+ * than a page that failed to switch. Dark mode: no change.
+ */
+[data-theme='light'] .hero-stage {
+  margin: calc(var(--header-h) + 4px) 10px 0;
+  border-radius: 28px;
+  box-shadow: var(--shadow-price-card);
+}
+
+@media (min-width: 1024px) {
+  [data-theme='light'] .hero-stage {
+    margin: var(--header-h) 24px 0;
+    border-radius: 36px;
+  }
+}
+
+/*
+ * Theme-specific content (e.g. the hero photo): shown only in one theme.
+ * Keyed on <html>, so it is right on first paint and unaffected by nested
+ * [data-theme] panels.
+ */
+html[data-theme='light'] .theme-dark-only,
+html:not([data-theme='light']) .theme-light-only {
+  display: none;
 }

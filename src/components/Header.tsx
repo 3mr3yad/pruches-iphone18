@@ -1,7 +1,6 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import Image from 'next/image';
 import { motion } from 'motion/react';
 import { EASE } from '@/lib/motion';
 import { NAV_ITEMS } from '@/lib/content';
@@ -10,6 +9,7 @@ import { useHeaderState, useMediaQuery } from '@/hooks/useViewport';
 import { useMotionPrefs } from '@/hooks/useMotionPrefs';
 import { MobileMenu } from './MobileMenu';
 import { OvfleWordmark } from '@/components/brand/OvfleWordmark';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -31,7 +31,7 @@ export function Header() {
         transition={reduced ? { duration: 0.15 } : { duration: 0.3, ease: EASE }}
         className={`fixed inset-x-0 top-0 z-40 h-[60px] lg:h-[84px] ${
           solid
-            ? 'border-b border-line bg-[rgba(8,7,8,0.86)] backdrop-blur-[7px]'
+            ? 'border-b border-line bg-glass/[0.86] backdrop-blur-[7px]'
             : 'border-b border-transparent bg-transparent'
         } transition-[background-color,border-color] duration-300 ease-quint`}
       >
@@ -51,7 +51,7 @@ export function Header() {
                 <li key={item.label}>
                   <a
                     href={item.href}
-                    className="inline-flex h-11 items-center text-base text-[#e8e4df] transition-colors duration-200 ease-quint hover:text-white"
+                    className="inline-flex h-11 items-center text-base text-fg-soft transition-colors duration-200 ease-quint hover:text-fg"
                   >
                     {item.label}
                   </a>
@@ -60,27 +60,39 @@ export function Header() {
             </ul>
           </nav>
 
-          <button
-            type="button"
-            onClick={(event) => openFlow(event.currentTarget)}
-            aria-haspopup="dialog"
-            aria-expanded={flowOpen}
-            className="hidden h-11 w-[140px] items-center justify-center rounded-pill border border-white/60 text-base font-bold text-white transition-colors duration-200 ease-quint hover:border-pink hover:text-pink lg:inline-flex"
-          >
-            اطلب الآن
-          </button>
+          {/* End of the bar (left in RTL): theme switch, then order / menu. */}
+          <div className="flex items-center gap-2 lg:gap-3">
+            <ThemeToggle />
 
-          <button
-            ref={menuButtonRef}
-            type="button"
-            onClick={() => setMenuOpen(true)}
-            aria-haspopup="dialog"
-            aria-expanded={menuOpen}
-            aria-label="القائمة"
-            className="inline-flex size-11 items-center justify-center rounded-[12px] border border-white/[0.08] bg-white/[0.06] lg:hidden"
-          >
-            <Image src="/icons/menu.svg" alt="" width={20} height={20} aria-hidden />
-          </button>
+            <button
+              type="button"
+              onClick={(event) => openFlow(event.currentTarget)}
+              aria-haspopup="dialog"
+              aria-expanded={flowOpen}
+              className="hidden h-11 w-[140px] items-center justify-center rounded-pill border border-fg/60 text-base font-bold text-fg transition-colors duration-200 ease-quint hover:border-accent hover:text-accent lg:inline-flex"
+            >
+              اطلب الآن
+            </button>
+
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={menuOpen}
+              aria-label="القائمة"
+              className="inline-flex size-11 items-center justify-center rounded-[12px] border border-fg/[0.08] bg-fg/[0.06] text-fg lg:hidden"
+            >
+              <svg viewBox="0 0 20 20" width={20} height={20} fill="none" aria-hidden>
+                <path
+                  d="M3.33 5.83h13.34M3.33 10h13.34M8.33 14.17h8.34"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              </svg>
+            </button>
+          </div>
         </div>
       </motion.header>
 

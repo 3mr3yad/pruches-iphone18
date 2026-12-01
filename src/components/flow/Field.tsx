@@ -51,15 +51,15 @@ export function Field({
   const isModal = variant === 'modal';
 
   const shape = isModal
-    ? 'h-12 rounded-[14px] bg-modal-tile text-[15px] autofill-dark [--autofill-bg:#171116]'
-    : 'h-[52px] rounded-2xl bg-card text-sm autofill-dark [--autofill-bg:#111112]';
-  const border = error ? 'border-pink/70' : isModal ? 'border-modal-tile-line' : 'border-line-2';
+    ? 'h-12 rounded-[14px] bg-modal-tile text-[15px] autofill-dark [--autofill-bg:rgb(var(--c-modal-tile))]'
+    : 'h-[52px] rounded-2xl bg-card text-sm autofill-dark [--autofill-bg:rgb(var(--c-card))]';
+  const border = error ? 'border-invalid/70' : isModal ? 'border-modal-tile-line' : 'border-line-2';
 
   return (
     <div className={`flex w-full flex-col gap-2 ${className}`}>
       <label
         htmlFor={inputId}
-        className={`w-full text-start font-bold text-white ${isModal ? 'text-sm' : 'text-[13px]'}`}
+        className={`w-full text-start font-bold text-fg ${isModal ? 'text-sm' : 'text-[13px]'}`}
       >
         {label}
       </label>
@@ -78,13 +78,13 @@ export function Field({
           aria-describedby={error ? errorId : undefined}
           onChange={(event) => onChange(event.target.value)}
           onBlur={onBlur}
-          className={`min-w-0 flex-1 border px-4 text-white outline-offset-2 transition-colors duration-200 ease-quint placeholder:text-muted focus:border-pink ${shape} ${border}`}
+          className={`min-w-0 flex-1 border px-4 text-fg outline-offset-2 transition-colors duration-200 ease-quint placeholder:text-muted focus:border-accent ${shape} ${border}`}
         />
         {addon}
       </div>
 
       {error ? (
-        <p id={errorId} role="alert" className="w-full text-start text-[11px] text-pink">
+        <p id={errorId} role="alert" className="w-full text-start text-[11px] text-invalid">
           {error}
         </p>
       ) : null}

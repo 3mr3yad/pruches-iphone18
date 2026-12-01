@@ -28,7 +28,7 @@ export function Overview() {
       className="flex flex-col items-center px-gutter pb-10 pt-section lg:px-0 lg:pb-0 lg:pt-14"
     >
       <Reveal className="mobile-col flex flex-col items-center text-center">
-        <RevealItem as="p" className="w-full text-[13px] font-semibold text-pink lg:text-2xl lg:font-normal lg:text-body">
+        <RevealItem as="p" className="w-full text-[13px] font-semibold text-accent lg:text-2xl lg:font-normal lg:text-body">
           <span id="specs-title">{OVERVIEW.eyebrow}</span>
         </RevealItem>
         <RevealItem
@@ -61,7 +61,7 @@ export function Overview() {
           */}
           <motion.p
             style={reduced ? undefined : { x: ghostX }}
-            className="whitespace-nowrap font-display text-[46px] font-extrabold leading-none text-white opacity-10 sm:text-[78px] lg:text-[clamp(6.875rem,13.19vw,11.875rem)] lg:leading-[1.08] lg:opacity-[0.13]"
+            className="whitespace-nowrap font-display text-[46px] font-extrabold leading-none text-fg opacity-10 sm:text-[78px] lg:text-[clamp(6.875rem,13.19vw,11.875rem)] lg:leading-[1.08] lg:opacity-[0.13]"
           >
             {OVERVIEW.ghostWord}
           </motion.p>
@@ -77,12 +77,25 @@ export function Overview() {
             width={640}
             height={600}
             sizes="(max-width: 1023px) 566px, 640px"
-            className="h-full w-full object-cover"
+            className="theme-dark-only h-full w-full object-cover"
+          />
+          {/*
+            Light theme: the glacier-blue camera, matching the hero. Cropped
+            from iphone-glacier.webp with transparent, faded edges like the
+            burgundy shot. Swapped by CSS on <html data-theme> (globals.css).
+          */}
+          <Image
+            src="/images/camera-closeup-glacier.webp"
+            alt="لقطة قريبة لنظام الكاميرا الخلفي باللون الأزرق الجليدي"
+            width={640}
+            height={600}
+            sizes="(max-width: 1023px) 566px, 640px"
+            className="theme-light-only h-full w-full object-cover"
           />
         </motion.div>
         <div
           aria-hidden
-          className="absolute inset-x-0 bottom-0 hidden h-[201px] bg-gradient-to-b from-transparent to-black lg:block"
+          className="absolute inset-x-0 bottom-0 hidden h-[201px] bg-gradient-to-b from-transparent to-bg lg:block"
         />
       </div>
 
@@ -96,7 +109,7 @@ export function Overview() {
             key={spec.labelEn}
             // Mobile: right-aligned Arabic 2x2. Desktop: left-aligned English row,
             // so the alignment and the order both flip at lg.
-            className={`flex flex-col items-start gap-2.5 bg-[#050505] px-4 py-[18px] text-start lg:h-[clamp(9rem,13.9vw,12.5rem)] lg:items-end lg:justify-between lg:border lg:border-[#222224] lg:bg-black lg:p-8 lg:text-end ${spec.mobileOrder} ${spec.lgOrder}`}
+            className={`flex flex-col items-start gap-2.5 bg-bg px-4 py-[18px] text-start lg:h-[clamp(9rem,13.9vw,12.5rem)] lg:items-end lg:justify-between lg:border lg:border-line lg:bg-bg lg:p-8 lg:text-end ${spec.mobileOrder} ${spec.lgOrder}`}
           >
             {/*
               Two separate values rather than two suffix spans: `dir="auto"`
@@ -104,7 +117,7 @@ export function Overview() {
               a hidden Arabic suffix would flip the English tile to RTL and
               render "HRS 45".
             */}
-            <p className="font-num text-[40px] leading-none text-white lg:hidden">
+            <p className="font-num text-[40px] leading-none text-fg lg:hidden">
               <CountUp
                 to={spec.to}
                 decimals={spec.decimals}
@@ -116,7 +129,7 @@ export function Overview() {
               dir="ltr"
               // `text-start` is relative to this element's own dir, so with
               // dir="ltr" it lands on the physical left, as the frame has it.
-              className="hidden font-num text-[clamp(2.875rem,5.00vw,4.5rem)] leading-none text-white lg:block lg:text-start"
+              className="hidden font-num text-[clamp(2.875rem,5.00vw,4.5rem)] leading-none text-fg lg:block lg:text-start"
             >
               <CountUp
                 to={spec.to}
@@ -128,7 +141,7 @@ export function Overview() {
             <p className="min-w-full text-xs leading-[1.6] text-body lg:hidden">{spec.label}</p>
             <p
               dir="ltr"
-              className="hidden min-w-full text-xs uppercase leading-[1.6] tracking-[0.04em] text-[#a39d95] lg:block lg:text-start"
+              className="hidden min-w-full text-xs uppercase leading-[1.6] tracking-[0.04em] text-warm-2 lg:block lg:text-start"
             >
               {spec.labelEn}
             </p>

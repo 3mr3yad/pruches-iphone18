@@ -18,7 +18,7 @@ export function OutlinedText({
   size,
   strokeWidth = 2,
   align = 'center',
-  stroke = '#ffffff',
+  stroke = 'currentColor',
   strokeOpacity = 0.5,
   className,
 }: {
@@ -53,7 +53,7 @@ export function OutlinedText({
       style={{ fontSize: size, height: `calc(${size} * 1.2)` }}
       aria-hidden
       focusable="false"
-      className={`block overflow-visible font-sans ${className ?? ''}`}
+      className={`block overflow-visible font-sans text-fg ${className ?? ''}`}
     >
       <defs>
         <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">

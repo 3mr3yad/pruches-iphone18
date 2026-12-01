@@ -24,15 +24,15 @@ export function StickyBuyBar({ visible }: { visible: boolean }) {
           animate={reduced ? { opacity: 1 } : { y: '0%' }}
           exit={reduced ? { opacity: 0 } : { y: '100%' }}
           transition={reduced ? { duration: 0.15 } : { type: 'spring', stiffness: 380, damping: 36 }}
-          className="fixed inset-x-0 bottom-0 z-30 flex h-[86px] items-center justify-between border-t border-line bg-[rgba(10,9,10,0.92)] px-gutter pb-[26px] pt-3 backdrop-blur-lg lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-30 flex h-[86px] items-center justify-between border-t border-line bg-glass/[0.92] px-gutter pb-[26px] pt-3 backdrop-blur-lg lg:hidden"
         >
           {/* RTL: price on the right, CTA on the left (Figma 425:397). */}
           <div className="flex flex-col items-start text-start">
-            <p className="font-extrabold text-white">
+            <p className="font-extrabold text-fg">
               <span className="text-xl">{PRICE_WAFI}</span>{' '}
               <span className="text-[13px] font-semibold text-body">{RIYAL}</span>
             </p>
-            <p className="text-xs font-semibold text-pink">{STICKY_BAR.caption}</p>
+            <p className="text-xs font-semibold text-accent">{STICKY_BAR.caption}</p>
           </div>
           <Button
             showArrow={false}

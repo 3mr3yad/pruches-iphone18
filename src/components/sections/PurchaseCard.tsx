@@ -15,16 +15,29 @@ export function PurchaseCard() {
       aria-labelledby="order-title"
       className="px-gutter pb-section pt-2 lg:px-20 lg:py-12"
     >
-      <Reveal className="mobile-col flex flex-col lg:max-w-[1040px] overflow-hidden rounded-card-xl border border-line bg-gradient-to-b from-[#140c11] to-surface lg:flex-row lg:items-stretch lg:rounded-sheet lg:border-modal-line lg:bg-modal-bg lg:bg-none lg:shadow-modal">
+      <Reveal className="mobile-col flex flex-col lg:max-w-[1040px] overflow-hidden rounded-card-xl border border-line bg-gradient-to-b from-plum-deep to-surface lg:flex-row lg:items-stretch lg:rounded-sheet lg:border-modal-line lg:bg-modal-bg lg:bg-none lg:shadow-modal">
         {/* Portrait: on top at mobile, on the left at lg — hence lg:order-2 in RTL. */}
-        <RevealItem className="relative h-[300px] w-full shrink-0 overflow-hidden bg-black lg:order-2 lg:h-[624px] lg:w-[32.2vw] lg:max-w-[464px] lg:bg-modal-rail">
-          {/* The burgundy product shot (portrait, like this box). */}
+        <RevealItem className="relative h-[300px] w-full shrink-0 overflow-hidden lg:order-2 lg:h-[624px] lg:w-[32.2vw] lg:max-w-[464px]">
+          {/* The photo is shot on black, so this panel stays dark in both themes. */}
+          <div data-theme="dark" className="absolute inset-0 bg-bg lg:bg-modal-rail">
+          {/*
+            The product shot (portrait, like this box): burgundy in the dark
+            theme, glacier blue in the light one (as in the hero), swapped by
+            CSS on <html data-theme>.
+          */}
           <Image
             src="/images/iphone-burgundy-new.webp"
             alt="آيفون 18 برو ماكس باللون العنابي"
             fill
             sizes="(max-width: 1023px) 100vw, 464px"
-            className="object-cover object-[50%_20%] lg:object-top"
+            className="theme-dark-only object-cover object-[50%_20%] lg:object-top"
+          />
+          <Image
+            src="/images/iphone-glacier-new.webp"
+            alt="آيفون 18 برو ماكس باللون الأزرق الجليدي"
+            fill
+            sizes="(max-width: 1023px) 100vw, 464px"
+            className="theme-light-only object-cover object-[50%_20%] lg:object-top"
           />
           <div
             aria-hidden
@@ -34,30 +47,31 @@ export function PurchaseCard() {
             aria-hidden
             className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-modal-rail"
           />
-          <p className="absolute inset-x-0 bottom-7 text-center font-latin text-[10px] tracking-[3px] text-[#cfc6cc] lg:bottom-[52px] lg:text-xs lg:text-pink">
+          <p className="absolute inset-x-0 bottom-7 text-center font-latin text-[10px] tracking-[3px] text-body lg:bottom-[52px] lg:text-xs lg:text-accent">
             {PURCHASE_CARD.kicker}
           </p>
+          </div>
         </RevealItem>
 
         {/* Copy */}
         <div className="flex flex-1 flex-col items-center p-gutter text-center lg:order-1 lg:items-start lg:justify-center lg:px-12 lg:py-10 lg:text-start">
-          <RevealItem className="inline-flex h-7 items-center gap-1.5 rounded-pill border border-pink/25 bg-pink/[0.12] px-3 lg:border-modal-line lg:bg-plum lg:px-3.5 lg:py-1.5">
-            <span className="text-xs font-bold text-pink lg:text-[13px] lg:font-semibold">
+          <RevealItem className="inline-flex h-7 items-center gap-1.5 rounded-pill border border-accent/25 bg-accent/[0.12] px-3 lg:border-modal-line lg:bg-plum lg:px-3.5 lg:py-1.5">
+            <span className="text-xs font-bold text-accent lg:text-[13px] lg:font-semibold">
               {PURCHASE_CARD.chip}
             </span>
-            <Image src="/icons/dot.svg" alt="" width={6} height={6} aria-hidden />
+            <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-accent" />
           </RevealItem>
 
           <RevealItem
             as="p"
-            className="mt-2.5 font-latin text-[17px] text-pink lg:mt-6 lg:text-[clamp(1.3125rem,2.22vw,2rem)] lg:tracking-[-0.8px]"
+            className="mt-2.5 font-latin text-[17px] text-accent lg:mt-6 lg:text-[clamp(1.3125rem,2.22vw,2rem)] lg:tracking-[-0.8px]"
           >
             {PRODUCT_NAME_LATIN}
           </RevealItem>
 
           <RevealItem
             as="h2"
-            className="text-[32px] font-extrabold leading-[1.3] text-white lg:text-[clamp(2.625rem,4.58vw,4.125rem)] lg:leading-[1.45]"
+            className="text-[32px] font-extrabold leading-[1.3] text-fg lg:text-[clamp(2.625rem,4.58vw,4.125rem)] lg:leading-[1.45]"
           >
             <span id="order-title">{PURCHASE_CARD.title}</span>
           </RevealItem>

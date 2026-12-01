@@ -61,8 +61,8 @@ export const Button = forwardRef<HTMLButtonElement, Props>(function Button(
 
   const palette =
     variant === 'pink'
-      ? 'bg-pink text-on-pink shadow-cta'
-      : 'bg-white text-[#050505] shadow-[0px_10px_12px_0px_rgba(0,0,0,0.25)]';
+      ? 'bg-primary text-on-primary shadow-cta'
+      : 'bg-contrast text-on-contrast shadow-[0px_10px_12px_0px_rgba(0,0,0,0.25)]';
 
   const height = size === 'lg' ? 'h-[52px] lg:h-16' : 'h-[52px]';
   const text = size === 'lg' ? 'text-base lg:text-[22px]' : 'text-base lg:text-[18px]';

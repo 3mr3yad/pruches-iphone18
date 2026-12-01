@@ -49,9 +49,9 @@ function useBuyEdition() {
 /** «بدلاً من ~~٦٬١٩٩ ريال~~» in light grey under the price, on every edition card. */
 function WasPrice({ size }: { edition: EditionPrice; size: 'mobile' | 'desktop' }) {
   return (
-    <p className={`text-[#8a847c] ${size === 'desktop' ? '-mt-1 text-[15px]' : 'text-[12px]'}`}>
+    <p className={`text-warm ${size === 'desktop' ? '-mt-1 text-[15px]' : 'text-[12px]'}`}>
       {wafi.insteadOf}{' '}
-      <del className="font-bold decoration-[#8a847c]/90 decoration-[1.5px]">{formatHalalas(wafi.beforePrice)}</del>{' '}
+      <del className="font-bold decoration-warm/90 decoration-[1.5px]">{formatHalalas(wafi.beforePrice)}</del>{' '}
       {RIYAL}
     </p>
   );
@@ -63,12 +63,12 @@ function EditionCardMobile({ edition }: { edition: EditionPrice }) {
   return (
     <SweepBorder className="flex-1">
       <div className="wafi-card flex h-full flex-col items-start gap-1.5 rounded-[19px] p-4">
-        <span className="inline-flex h-6 items-center rounded-pill bg-white px-2.5 text-[11px] font-bold text-[#050505]">
+        <span className="inline-flex h-6 items-center rounded-pill bg-contrast px-2.5 text-[11px] font-bold text-on-contrast">
           {wafi.chip}
         </span>
         <p className="mt-1 text-xs text-body">{wafi.name}</p>
-        <p className="text-[13px] font-bold text-white">{edition.label}</p>
-        <p className="font-extrabold leading-[1.15] text-white">
+        <p className="text-[13px] font-bold text-fg">{edition.label}</p>
+        <p className="font-extrabold leading-[1.15] text-fg">
           <span className="text-[30px]">{formatHalalas(edition.price)}</span>{' '}
           <span className="text-[14px] font-bold">{RIYAL}</span>
         </p>
@@ -77,7 +77,7 @@ function EditionCardMobile({ edition }: { edition: EditionPrice }) {
         <button
           type="button"
           onClick={(event) => buy(edition, event.currentTarget)}
-          className="mt-auto min-h-10 w-full rounded-pill bg-white text-[13px] font-bold text-[#050505]"
+          className="mt-auto min-h-10 w-full rounded-pill bg-contrast text-[13px] font-bold text-on-contrast"
         >
           {cta}
         </button>
@@ -93,20 +93,20 @@ function EditionCardDesktop({ edition }: { edition: EditionPrice }) {
     <SweepBorder className="flex-1">
       <div className="wafi-card-desktop flex h-full flex-col gap-2 rounded-[19px] p-4">
         <div className="flex h-10 flex-col items-start">
-          <span className="inline-flex items-center rounded-pill border border-white/15 bg-white/[0.08] px-3 py-1 text-[13px] font-bold text-white">
+          <span className="inline-flex items-center rounded-pill border border-fg/15 bg-fg/[0.08] px-3 py-1 text-[13px] font-bold text-fg">
             {wafi.chipDesktop}
           </span>
-          <p className="text-sm font-bold text-pink">{wafi.tagline}</p>
+          <p className="text-sm font-bold text-accent">{wafi.tagline}</p>
         </div>
         <div className="flex flex-col items-start gap-1">
-          <p className="text-[15px] font-bold text-white">
-            {edition.label} <span className="font-normal text-[#c9dbec]">· {edition.warranty}</span>
+          <p className="text-[15px] font-bold text-fg">
+            {edition.label} <span className="font-normal text-cool">· {edition.warranty}</span>
           </p>
-          <p className="text-[clamp(1.75rem,2.9vw,2.75rem)] font-extrabold leading-[1.2] text-white">
+          <p className="text-[clamp(1.75rem,2.9vw,2.75rem)] font-extrabold leading-[1.2] text-fg">
             {formatHalalas(edition.price)} {RIYAL}
           </p>
           <WasPrice edition={edition} size="desktop" />
-          <p className="text-[15px] text-[#c9dbec]">{wafi.sub}</p>
+          <p className="text-[15px] text-cool">{wafi.sub}</p>
         </div>
         <Button
           variant="white"
@@ -124,7 +124,7 @@ function EditionCardDesktop({ edition }: { edition: EditionPrice }) {
 function PartnerNote({ className = '' }: { className?: string }) {
   return (
     <p className={`flex items-center gap-2 text-[13px] text-body ${className}`}>
-      <span className="inline-flex shrink-0 items-center rounded-pill border border-pink/40 bg-pink/[0.1] px-2.5 py-0.5 text-[11px] font-bold text-pink">
+      <span className="inline-flex shrink-0 items-center rounded-pill border border-accent/40 bg-accent/[0.1] px-2.5 py-0.5 text-[11px] font-bold text-accent">
         {partner.badge}
       </span>
       <span>{partner.text}</span>
@@ -136,7 +136,7 @@ function PartnerNote({ className = '' }: { className?: string }) {
 function SweepBorder({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
     <div className={`relative overflow-hidden rounded-card-lg p-px ${className}`}>
-      <div aria-hidden className="absolute inset-0 bg-pink/45" />
+      <div aria-hidden className="absolute inset-0 bg-accent/45" />
       <div
         aria-hidden
         className="animate-sweep absolute inset-y-0 -left-1/2 w-1/2 bg-[linear-gradient(90deg,transparent_0%,rgba(255,255,255,0.85)_50%,transparent_100%)]"
@@ -200,16 +200,16 @@ export function PriceCompare() {
     <section
       id="pickup"
       aria-labelledby="pickup-title"
-      className="bg-gradient-to-b from-black to-[#0a0709] px-gutter py-section lg:bg-none lg:px-20 lg:py-16"
+      className="bg-gradient-to-b from-bg to-surface px-gutter py-section lg:bg-none lg:px-20 lg:py-16"
     >
       {/* ------------------------------ mobile / md ----------------------------- */}
       <Reveal className="mobile-col flex flex-col items-start lg:hidden">
-        <RevealItem as="p" className="w-full text-[13px] font-semibold text-pink">
+        <RevealItem as="p" className="w-full text-[13px] font-semibold text-accent">
           {eyebrow}
         </RevealItem>
         <RevealItem
           as="h2"
-          className="mt-2 w-full text-[26px] font-extrabold leading-[1.4] text-white"
+          className="mt-2 w-full text-[26px] font-extrabold leading-[1.4] text-fg"
         >
           <span id="pickup-title">{title}</span>
         </RevealItem>
@@ -222,12 +222,12 @@ export function PriceCompare() {
         </RevealItem>
 
 
-        <RevealItem className="mt-3 flex w-full items-center justify-between rounded-card border border-dashed border-pink/40 bg-pink/[0.08] px-4 py-3.5">
+        <RevealItem className="mt-3 flex w-full items-center justify-between rounded-card border border-dashed border-accent/40 bg-accent/[0.08] px-4 py-3.5">
           <div className="flex flex-col items-start text-start">
-            <p className="text-sm font-bold text-white">{savings.label}</p>
+            <p className="text-sm font-bold text-fg">{savings.label}</p>
             <p className="text-[13px] text-body">{savings.sub}</p>
           </div>
-          <SavingAmount className="text-2xl font-extrabold text-pink" />
+          <SavingAmount className="text-2xl font-extrabold text-accent" />
         </RevealItem>
 
         <RevealItem className="mt-3 w-full">
@@ -247,7 +247,7 @@ export function PriceCompare() {
         whileInView="show"
         viewport={inView}
         variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
-        className="relative mx-auto hidden w-full max-w-[1280px] overflow-hidden rounded-sheet border border-[#784760] bg-gradient-to-r from-[#0a0a0b] to-[#120a0f] px-8 py-5 shadow-price-card lg:block"
+        className="relative mx-auto hidden w-full max-w-[1280px] overflow-hidden rounded-sheet border border-plum-line bg-gradient-to-r from-surface to-plum-deep px-8 py-5 shadow-price-card lg:block"
       >
         <div
           aria-hidden
@@ -259,8 +259,8 @@ export function PriceCompare() {
         />
 
         <motion.div variants={item} className="relative flex flex-col items-center gap-1 text-center">
-          <p className="text-sm font-bold text-pink">{eyebrow}</p>
-          <h2 className="text-[clamp(1.25rem,2.08vw,1.875rem)] font-extrabold leading-[1.2] text-white">{title}</h2>
+          <p className="text-sm font-bold text-accent">{eyebrow}</p>
+          <h2 className="text-[clamp(1.25rem,2.08vw,1.875rem)] font-extrabold leading-[1.2] text-fg">{title}</h2>
         </motion.div>
 
         <motion.div variants={item} className="relative mt-6 flex items-stretch gap-4">
@@ -270,16 +270,16 @@ export function PriceCompare() {
           ))}
 
           {/* Savings */}
-          <div className="flex flex-1 flex-col gap-2 rounded-card-lg border border-pink bg-surface p-4">
+          <div className="flex flex-1 flex-col gap-2 rounded-card-lg border border-accent bg-surface p-4">
             <div className="flex h-10 flex-col items-start">
-              <span className="inline-flex items-center rounded-pill bg-[#361f2c] px-3 py-1 text-[13px] font-bold text-white">
+              <span className="inline-flex items-center rounded-pill bg-plum-mid px-3 py-1 text-[13px] font-bold text-fg">
                 {savings.label}
               </span>
-              <p className="text-sm font-bold text-pink">{savings.desktopTagline}</p>
+              <p className="text-sm font-bold text-accent">{savings.desktopTagline}</p>
             </div>
             <div className="flex flex-col items-start gap-1">
-              <SavingAmount className="text-[clamp(1.875rem,3.33vw,3rem)] font-extrabold leading-[1.2] text-pink" />
-              <p className="text-[15px] text-[#c9dbec]">{savings.city}</p>
+              <SavingAmount className="text-[clamp(1.875rem,3.33vw,3rem)] font-extrabold leading-[1.2] text-accent" />
+              <p className="text-[15px] text-cool">{savings.city}</p>
             </div>
             <Button
               size="md"

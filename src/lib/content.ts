@@ -48,8 +48,8 @@ export const HERO = {
   note: 'متوفر بأربعة ألوان وبسعة 256 جيجابايت.',
   modelLabel: 'الطراز',
   trust: [
-    { label: 'استلام من الفرع', icon: '/icons/store.svg' },
-    { label: 'توصيل لباب البيت', icon: '/icons/delivery.svg' },
+    { label: 'استلام من الفرع', icon: 'store' as const },
+    { label: 'توصيل لباب البيت', icon: 'delivery' as const },
   ],
 };
 
